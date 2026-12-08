@@ -7,3 +7,12 @@ node_modules/
 .DS_Store
 captures/
 .preview/
+# film media stay out of the public repository
+film/voix/
+film/images/
+film/controle/
+film/*.mp4
+film/*.jpg
+film/*.json
+site/film/walkthrough.mp4
+site/film/subtitles.en.vtt
