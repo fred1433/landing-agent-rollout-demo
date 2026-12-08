@@ -1,0 +1,30 @@
+{
+  "id": "env_016y7NoRmHEf8DhqRxxK2B1J",
+  "archived_at": null,
+  "config": {
+    "networking": {
+      "allow_mcp_servers": false,
+      "allow_package_managers": false,
+      "allowed_hosts": [],
+      "type": "limited"
+    },
+    "packages": {
+      "apt": [],
+      "cargo": [],
+      "gem": [],
+      "go": [],
+      "npm": [],
+      "pip": [],
+      "type": "packages"
+    },
+    "type": "cloud"
+  },
+  "created_at": "2026-12-08T14:41:16.956974Z",
+  "description": null,
+  "metadata": {},
+  "name": "landing-rollout-demo",
+  "type": "environment",
+  "updated_at": "2026-12-08T14:41:16.956974Z",
+  "scope": "organization",
+  "state": "active"
+}

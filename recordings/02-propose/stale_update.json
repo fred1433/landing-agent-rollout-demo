@@ -1,0 +1,11 @@
+{
+  "status_code": 409,
+  "error": {
+    "type": "error",
+    "error": {
+      "type": "invalid_request_error",
+      "message": "Concurrent modification detected. Please fetch the latest version and retry."
+    },
+    "request_id": "req_011ChpSAETY9c7fG5NEXFCBi"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "environment": "env_016y7NoRmHEf8DhqRxxK2B1J",
+  "stores": {
+    "atelier-mosa": "memstore_01E6uwSZM1q1wsLHvgSCnUyc",
+    "maison-rivage": "memstore_01X27tGyFw28Ztr4YKu7hzS5"
+  },
+  "agent": "agent_01H4oZifEX3UhcAjP1jE28zF",
+  "deployments": {
+    "atelier-mosa": "depl_01VufGvS4GADPsv3kqGHKoDs",
+    "maison-rivage": "depl_011PDdVxSxCEXXZHXsbD8t2A",
+    "kade-swim": "depl_018B8gtMbfcS8rgfccfkxfs8",
+    "vlier-skin": "depl_01JYkNriBuizDUCpeCWTQPSp",
+    "oostwind-outdoor": "depl_01BkqKUK3gpiTs8ndCKgz4EK",
+    "brunel-leather": "depl_01Fi29qnE9DJpp2f9P3up5bD",
+    "pell-pine": "depl_01KnNPURKUDaUr1T5AZBJdx5",
+    "duinroos-botanics": "depl_01JJRaLNP7o8MgM66FErcKga",
+    "hallo-haver": "depl_01Jfun7t7z27AtpUYoHi1CrK",
+    "strand-studio": "depl_01PN524Nmi5LHhf79SeTCkHx",
+    "zomerhuis-living": "depl_01MWe18p6hpxJSstoALJdEvb",
+    "linde-kids": "depl_01GweATVNKfQUtk4ryDZBKug",
+    "mareel-jewellery": "depl_012NWqbKnZMwQ3PqMgGQBuRs",
+    "klaproos-tea": "depl_01WQJsy7kpAX8JcEKcavQXA6",
+    "polder-denim": "depl_0183yHdBjYCRTRqVXVcEJLka",
+    "weverij-nine": "depl_014M7Fn4PL3p6fYzd2CRnhN5",
+    "saline-bath": "depl_019uQJYkRDNpFRFxr5c2AuVH",
+    "copper-fern": "depl_01Q73RdQGo8afBvepbyZwPkz",
+    "grijs-ceramics": "depl_01AXDJrbz6hYyW83GhVmjjF5",
+    "harbour-wool": "depl_019f5W2QcA5FRQTEj5om3Hpu",
+    "blauwe-uur": "depl_01EE5LhjLzGxwSzW3FddpVpT",
+    "oker-shoes": "depl_01KuXnjbHmTaBtwmgeM8MPCT",
+    "vos-mira": "depl_01KHinRjjcHwgZspHr9mJ3Vi",
+    "lindenhof-home": "depl_012cqe7fet7q7k34XzvmPJvS",
+    "ruis-audio": "depl_01XGSgoKBYUELL4sJBtsBjQf",
+    "zilt-body": "depl_01HZTAmLyyRZLizZVbURybfi",
+    "tarwe-bakehouse": "depl_01BszijV3f2GcB6j7L57oVhB",
+    "mosgroen-plants": "depl_01QECptaDztcmCLaam41VRmV",
+    "atelier-okra": "depl_01AGtWLGCi77uAfgcjq3mqcC",
+    "noorderlicht-optics": "depl_01NsRR1hCpgxTEsQfEsxDU4s",
+    "kiezel-kids": "depl_011ssEYeDFBDZL69nrNDBemN",
+    "velours-studio": "depl_0118tpyckBQyPJ3JL9bW2BVx",
+    "bries-sport": "depl_015htfewUzsanScx5Ve9ocZG",
+    "amber-rue": "depl_01GpUmCKYY92JTK4f8GLtq7Z",
+    "hout-haard": "depl_013UySws5bgP3nLxVW4fb1Kh",
+    "wilg-basket": "depl_01MdoQPz7NCXXy3kScyMuJo1",
+    "pluim-bedding": "depl_018RTVQhZJbofjAcAqLezA7G",
+    "sterre-beauty": "depl_01MdoQPz7oVcVHyomzTD29Jn",
+    "fjordhuis-coffee": "depl_01Hgca2WwqNavA9ubK3AgVCN",
+    "kapok-yoga": "depl_01J46mp2ghqyef9JUs456eCS"
+  },
+  "agent_v2": 2,
+  "sessions": {
+    "atelier-mosa": "sesn_01GhKMw9nRsfeXq1jYFQTwka",
+    "maison-rivage": "sesn_01GhKMw9nemX7T1QuzjLu6QH"
+  },
+  "runs": {
+    "atelier-mosa": "drun_01BkqKUKK5XtwufLYptNtNPb",
+    "maison-rivage": "drun_0165NsSTNn88fATnZrDSQzrK"
+  }
+}

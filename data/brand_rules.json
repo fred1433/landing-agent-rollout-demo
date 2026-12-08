@@ -1,0 +1,9 @@
+{
+  "note": "The same rules as the files under data/rules/, in a form the checks can read. A brand's rules live in that brand's own memory store; no other brand's agent can read them.",
+  "atelier-mosa": [
+    {"id": "tone-of-voice", "forbid_kinds": [], "forbid_words": ["cheap", "bargain"]}
+  ],
+  "maison-rivage": [
+    {"id": "full-price", "forbid_kinds": ["promotion"], "forbid_words": ["discount code", "sale"]}
+  ]
+}

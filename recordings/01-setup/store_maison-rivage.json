@@ -1,0 +1,10 @@
+{
+  "id": "memstore_01X27tGyFw28Ztr4YKu7hzS5",
+  "archived_at": null,
+  "created_at": "2026-12-08T14:41:18.008729Z",
+  "description": "Maison Rivage's own rules for its agents. Mounted read-only on Maison Rivage's deployment only.",
+  "metadata": {},
+  "name": "Rules: Maison Rivage",
+  "type": "memory_store",
+  "updated_at": "2026-12-08T14:41:18.008729Z"
+}

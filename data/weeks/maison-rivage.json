@@ -1,0 +1,14 @@
+{
+  "brand": "maison-rivage",
+  "period": "1 to 7 December 2026",
+  "context": [
+    "The large candles were produced ahead of the holidays and sell slower than planned.",
+    "Email revenue rose after the first gift guide went out."
+  ],
+  "metrics": [
+    {"id": "revenue", "label": "Shop revenue", "value": 26300, "previous": 24800, "unit": "eur"},
+    {"id": "roas", "label": "Meta ROAS", "value": 4.2, "previous": 4.0, "target": 3.5, "unit": "x"},
+    {"id": "stock_cover_candles", "label": "Stock cover, large candles", "value": 10, "previous": 9, "target": 6, "unit": "weeks"},
+    {"id": "aov", "label": "Average order value", "value": 58, "previous": 61, "unit": "eur"}
+  ]
+}

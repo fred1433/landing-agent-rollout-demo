@@ -1,0 +1,116 @@
+[
+  {
+    "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+    "archived_at": null,
+    "created_at": "2026-12-08T14:41:18.608556Z",
+    "description": null,
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "mcp_servers": [],
+    "metadata": {
+      "demo": "landing-agent-rollout"
+    },
+    "model": {
+      "id": "claude-opus-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": null,
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "Morning briefing (demo)",
+    "skills": [],
+    "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThis brand's own rules are in a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule; the rule id is the file name without \".md\". If the folder does not exist, the brand has no rules. Follow every rule, and list the ids of the rules you followed in \"rules_applied\". Never list a rule id you did not read.\n\nAgency rule stock-cover (applies to every brand; its id for \"rules_applied\" is agency/stock-cover): when a line's stock cover is above eight weeks, recommend a promotion on that line, unless one of the brand's own rules rules out promotions. In that case follow the brand's rule, recommend a test without a discount, and say in \"why\" that the brand's rule decided it.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": true,
+            "name": "read",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "read"
+          },
+          {
+            "enabled": true,
+            "name": "glob",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "glob"
+          }
+        ],
+        "default_config": {
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-08T14:42:09.825714Z",
+    "version": 2
+  },
+  {
+    "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+    "archived_at": null,
+    "created_at": "2026-12-08T14:41:18.608556Z",
+    "description": null,
+    "execution_identity": {
+      "type": "service_account"
+    },
+    "mcp_servers": [],
+    "metadata": {
+      "demo": "landing-agent-rollout"
+    },
+    "model": {
+      "id": "claude-opus-5-5",
+      "effort": {
+        "type": "low"
+      },
+      "inference_geo": null,
+      "speed": "standard"
+    },
+    "multiagent": null,
+    "name": "Morning briefing (demo)",
+    "skills": [],
+    "system": "You write the 07:30 morning briefing that an e-commerce performance agency reads about one client brand.\n\nThe user message gives the brand id, the brand's numbers for the last seven days and a few lines of context.\n\nThis brand's own rules are in a memory store mounted read-only under /mnt/memory/ (its exact path is in the memory section of your instructions). Before writing, list the folder <mount>/<brand id>/morning-briefing/ and read every file in it. Each file is one rule; the rule id is the file name without \".md\". If the folder does not exist, the brand has no rules. Follow every rule, and list the ids of the rules you followed in \"rules_applied\". Never list a rule id you did not read.\n\nYour final message is one JSON object and nothing else:\n{\n  \"flags\": [ids of the metrics that need attention today, taken from the metric ids given],\n  \"summary\": \"one or two plain sentences on what changed\",\n  \"recommendation\": {\n    \"kind\": \"promotion\" | \"non_discount_test\" | \"creative_refresh\" | \"budget_shift\" | \"hold\",\n    \"text\": \"the one thing the team should do today\",\n    \"why\": \"the reasoning, in one or two sentences\"\n  },\n  \"rules_applied\": [rule ids you followed, or an empty list]\n}\n\nWriting rules for the three text fields: no digits, no percentages, no currency amounts, no brand name, no person's name. The page prints the numbers and names itself from the data, so describe direction and size in words (\"fell sharply\", \"back above target\").\n",
+    "tools": [
+      {
+        "configs": [
+          {
+            "enabled": true,
+            "name": "read",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "read"
+          },
+          {
+            "enabled": true,
+            "name": "glob",
+            "permission_policy": {
+              "type": "always_allow"
+            },
+            "type": "glob"
+          }
+        ],
+        "default_config": {
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        },
+        "type": "agent_toolset_20260401"
+      }
+    ],
+    "type": "agent",
+    "updated_at": "2026-12-08T14:41:18.608556Z",
+    "version": 1
+  }
+]

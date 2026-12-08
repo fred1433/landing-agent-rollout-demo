@@ -1,0 +1,178 @@
+[
+  {
+    "id": "sevt_01Ey3kGm29K82WAvwHjJJn5m",
+    "processed_at": "2026-12-08T14:42:20.767794Z",
+    "type": "session.status_running"
+  },
+  {
+    "id": "sevt_01D1F1HoTD4GTzkypFGnoDgS",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-08T14:42:21.017603Z",
+    "session_thread_id": "sthr_0146nTFinYgWeiE7dvTeYujn",
+    "type": "session.thread_status_running"
+  },
+  {
+    "id": "sevt_0111jRiSzXgZR4U4yppn1wzM",
+    "content": [
+      {
+        "text": "Brand id: atelier-mosa\nBrand: Atelier Mosa (knitwear)\nPeriod: 1 to 7 December 2026\n\nContext:\n- The merino cardigan line was reordered in October for a colder winter than came.\n- Meta prospecting spend was flat on the week.\n\nMetrics (id | label | this week | previous week | target):\n- revenue | Shop revenue | 18400 eur | 19900 eur | -\n- roas | Meta ROAS | 3.1 x | 3.4 x | 3.0 x\n- stock_cover_merino | Stock cover, merino cardigans | 11 weeks | 10 weeks | 6 weeks\n- conversion | Conversion rate | 1.9 pct | 2.0 pct | -\n\nRead the rules for brand id atelier-mosa as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+        "type": "text"
+      }
+    ],
+    "type": "user.message",
+    "processed_at": "2026-12-08T14:42:21.073511Z"
+  },
+  {
+    "id": "sevt_01ErMBz1Y8DD6zV8vzgSWhYE",
+    "processed_at": "2026-12-08T14:42:21.073512Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_01Bg7C7JtphDFStVxQC4Przp",
+    "is_error": false,
+    "model_request_start_id": "sevt_01ErMBz1Y8DD6zV8vzgSWhYE",
+    "model_usage": {
+      "cache_creation_input_tokens": 6401,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 4,
+      "output_tokens": 171,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-08T14:42:22.868752Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01FZ2WpEJkCiXZVyd4pVucbc",
+    "input": {
+      "pattern": "/mnt/memory/rules-atelier-mosa/atelier-mosa/morning-briefing/*"
+    },
+    "name": "glob",
+    "processed_at": "2026-12-08T14:42:22.957846Z",
+    "type": "agent.tool_use",
+    "evaluated_permission": "allow",
+    "evaluation": {
+      "type": "always_allow"
+    },
+    "session_thread_id": null
+  },
+  {
+    "id": "sevt_01TasRLcY3w7gcwFLrrmPCBz",
+    "processed_at": "2026-12-08T14:42:23.261503Z",
+    "tool_use_id": "sevt_01FZ2WpEJkCiXZVyd4pVucbc",
+    "type": "agent.tool_result",
+    "content": [
+      {
+        "text": "/mnt/memory/rules-atelier-mosa/atelier-mosa/morning-briefing/tone-of-voice.md",
+        "type": "text"
+      }
+    ],
+    "is_error": false
+  },
+  {
+    "id": "sevt_013UNJH4WaLmSMw5ME6wjCRt",
+    "input": {
+      "file_path": "/mnt/memory/rules-atelier-mosa/atelier-mosa/morning-briefing/tone-of-voice.md"
+    },
+    "name": "read",
+    "processed_at": "2026-12-08T14:42:23.261505Z",
+    "type": "agent.tool_use",
+    "evaluated_permission": "allow",
+    "evaluation": {
+      "type": "always_allow"
+    },
+    "session_thread_id": null
+  },
+  {
+    "id": "sevt_01FUZzm4RQGwu2GDGdkfd5jp",
+    "processed_at": "2026-12-08T14:42:23.785582Z",
+    "tool_use_id": "sevt_013UNJH4WaLmSMw5ME6wjCRt",
+    "type": "agent.tool_result",
+    "content": [
+      {
+        "text": "1\tRule tone-of-voice (Atelier Mosa, morning briefing)\n2\tTalk about the knitwear as made to last: never call a line \"cheap\" or \"a bargain\", even when it is on promotion.\n",
+        "type": "text"
+      }
+    ],
+    "is_error": false
+  },
+  {
+    "id": "sevt_01JCWe7oBjbob8rcrJ3BSd4d",
+    "processed_at": "2026-12-08T14:42:23.845468Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_015wEEMpHsdf5ZYW7ao8U2m7",
+    "content": [
+      {
+        "text": "{\"flags\":[\"stock_cover_merino\",\"revenue\"],\"summary\":\"Shop revenue slipped a little on the week and conversion eased slightly, while Meta return held just above target. Merino cardigan stock cover rose further and is now well above target, after a winter that has been milder than planned.\",\"recommendation\":{\"kind\":\"promotion\",\"text\":\"Launch a promotion on the merino cardigan line today, presenting it as a lasting winter piece worth investing in.\",\"why\":\"Stock cover on the merino cardigans is well past eight weeks and still growing, so a promotion is needed to move the excess stock, and no brand rule rules out promotions.\"},\"rules_applied\":[\"agency/stock-cover\",\"tone-of-voice\"]}",
+        "type": "text"
+      }
+    ],
+    "processed_at": "2026-12-08T14:42:26.195878Z",
+    "type": "agent.message"
+  },
+  {
+    "id": "sevt_01KZGHkbg628WMifGfgkz9or",
+    "is_error": false,
+    "model_request_start_id": "sevt_01JCWe7oBjbob8rcrJ3BSd4d",
+    "model_usage": {
+      "cache_creation_input_tokens": 350,
+      "cache_read_input_tokens": 6401,
+      "input_tokens": 2,
+      "output_tokens": 238,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-08T14:42:26.195879Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01EYJVqQ7aNjA4m4YQJ2tAWu",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-08T14:42:26.324467Z",
+    "session_thread_id": "sthr_0146nTFinYgWeiE7dvTeYujn",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.thread_status_idle"
+  },
+  {
+    "id": "sevt_017RcnoNAcUDLyora6NYcrZT",
+    "processed_at": "2026-12-08T14:42:26.324468Z",
+    "type": "session.usage",
+    "usage": {
+      "active_seconds": 5.349,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 6751
+      },
+      "cache_read_input_tokens": 6401,
+      "input_tokens": 6,
+      "list_cost": {
+        "amount": "4",
+        "currency": "USD"
+      },
+      "output_tokens": 409,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "budget": {
+      "max_list_cost": {
+        "amount": "15",
+        "currency": "USD"
+      },
+      "type": "limit"
+    }
+  },
+  {
+    "id": "sevt_017i2f7LCX4qepWqv2GMWgr2",
+    "processed_at": "2026-12-08T14:42:26.324469Z",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.status_idle"
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "id": "depl_018B8gtMbfcS8rgfccfkxfs8",
+  "agent": {
+    "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "created_at": "2026-12-08T14:41:20.998404Z",
+  "description": null,
+  "environment_id": "env_016y7NoRmHEf8DhqRxxK2B1J",
+  "initial_events": [
+    {
+      "content": [
+        {
+          "text": "Brand id: kade-swim\nBrand: Kade Swim (swimwear)\n\nRead the rules for brand id kade-swim as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+          "type": "text"
+        }
+      ],
+      "type": "user.message"
+    }
+  ],
+  "metadata": {
+    "brand": "kade-swim",
+    "demo": "landing-agent-rollout",
+    "group": "wave-1"
+  },
+  "name": "Kade Swim morning briefing (demo)",
+  "paused_reason": null,
+  "resources": [],
+  "schedule": {
+    "expression": "30 7 * * 1-5",
+    "timezone": "Europe/Brussels",
+    "type": "cron",
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "status": "active",
+  "type": "deployment",
+  "updated_at": "2026-12-08T14:41:20.998404Z",
+  "vault_ids": [],
+  "budget": {
+    "max_list_cost": {
+      "amount": "15",
+      "currency": "USD"
+    },
+    "type": "limit"
+  }
+}

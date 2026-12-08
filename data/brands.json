@@ -1,0 +1,245 @@
+{
+ "note": "Forty made-up brands. None is a real company or a client of anyone.",
+ "brands": [
+  {
+   "id": "atelier-mosa",
+   "name": "Atelier Mosa",
+   "category": "knitwear",
+   "group": "test"
+  },
+  {
+   "id": "maison-rivage",
+   "name": "Maison Rivage",
+   "category": "home fragrance",
+   "group": "test"
+  },
+  {
+   "id": "kade-swim",
+   "name": "Kade Swim",
+   "category": "swimwear",
+   "group": "wave-1"
+  },
+  {
+   "id": "vlier-skin",
+   "name": "Vlier Skin",
+   "category": "skincare",
+   "group": "wave-1"
+  },
+  {
+   "id": "oostwind-outdoor",
+   "name": "Oostwind Outdoor",
+   "category": "outdoor wear",
+   "group": "wave-1"
+  },
+  {
+   "id": "brunel-leather",
+   "name": "Brunel Leather",
+   "category": "leather goods",
+   "group": "wave-1"
+  },
+  {
+   "id": "pell-pine",
+   "name": "Pell & Pine",
+   "category": "men's grooming",
+   "group": "wave-1"
+  },
+  {
+   "id": "duinroos-botanics",
+   "name": "Duinroos Botanics",
+   "category": "botanical beauty",
+   "group": "wave-1"
+  },
+  {
+   "id": "hallo-haver",
+   "name": "Hallo Haver",
+   "category": "oat snacks",
+   "group": "wave-1"
+  },
+  {
+   "id": "strand-studio",
+   "name": "Strand Studio",
+   "category": "resort wear",
+   "group": "wave-1"
+  },
+  {
+   "id": "zomerhuis-living",
+   "name": "Zomerhuis Living",
+   "category": "garden furniture",
+   "group": "wave-1"
+  },
+  {
+   "id": "linde-kids",
+   "name": "Linde Kids",
+   "category": "children's clothing",
+   "group": "wave-1"
+  },
+  {
+   "id": "mareel-jewellery",
+   "name": "Mareel Jewellery",
+   "category": "jewellery",
+   "group": "wave-2"
+  },
+  {
+   "id": "klaproos-tea",
+   "name": "Klaproos Tea",
+   "category": "loose tea",
+   "group": "wave-2"
+  },
+  {
+   "id": "polder-denim",
+   "name": "Polder Denim",
+   "category": "denim",
+   "group": "wave-2"
+  },
+  {
+   "id": "weverij-nine",
+   "name": "Weverij Nine",
+   "category": "woven throws",
+   "group": "wave-2"
+  },
+  {
+   "id": "saline-bath",
+   "name": "Saline Bath",
+   "category": "bath salts",
+   "group": "wave-2"
+  },
+  {
+   "id": "copper-fern",
+   "name": "Copper Fern",
+   "category": "cookware",
+   "group": "wave-2"
+  },
+  {
+   "id": "grijs-ceramics",
+   "name": "Grijs Ceramics",
+   "category": "tableware",
+   "group": "wave-2"
+  },
+  {
+   "id": "harbour-wool",
+   "name": "Harbour Wool",
+   "category": "yarn",
+   "group": "wave-2"
+  },
+  {
+   "id": "blauwe-uur",
+   "name": "Blauwe Uur",
+   "category": "candles",
+   "group": "wave-2"
+  },
+  {
+   "id": "oker-shoes",
+   "name": "Oker Shoes",
+   "category": "footwear",
+   "group": "wave-2"
+  },
+  {
+   "id": "vos-mira",
+   "name": "Vos & Mira",
+   "category": "lingerie",
+   "group": "wave-2"
+  },
+  {
+   "id": "lindenhof-home",
+   "name": "Lindenhof Home",
+   "category": "bed linen",
+   "group": "wave-2"
+  },
+  {
+   "id": "ruis-audio",
+   "name": "Ruis Audio",
+   "category": "speakers",
+   "group": "wave-2"
+  },
+  {
+   "id": "zilt-body",
+   "name": "Zilt Body",
+   "category": "body care",
+   "group": "wave-2"
+  },
+  {
+   "id": "tarwe-bakehouse",
+   "name": "Tarwe Bakehouse",
+   "category": "granola",
+   "group": "wave-2"
+  },
+  {
+   "id": "mosgroen-plants",
+   "name": "Mosgroen Plants",
+   "category": "house plants",
+   "group": "wave-2"
+  },
+  {
+   "id": "atelier-okra",
+   "name": "Atelier Okra",
+   "category": "bags",
+   "group": "wave-2"
+  },
+  {
+   "id": "noorderlicht-optics",
+   "name": "Noorderlicht Optics",
+   "category": "eyewear",
+   "group": "wave-2"
+  },
+  {
+   "id": "kiezel-kids",
+   "name": "Kiezel Kids",
+   "category": "toys",
+   "group": "wave-2"
+  },
+  {
+   "id": "velours-studio",
+   "name": "Velours Studio",
+   "category": "eveningwear",
+   "group": "wave-2"
+  },
+  {
+   "id": "bries-sport",
+   "name": "Bries Sport",
+   "category": "running gear",
+   "group": "wave-2"
+  },
+  {
+   "id": "amber-rue",
+   "name": "Amber Rue",
+   "category": "perfume",
+   "group": "wave-2"
+  },
+  {
+   "id": "hout-haard",
+   "name": "Hout & Haard",
+   "category": "firewood and stoves",
+   "group": "wave-2"
+  },
+  {
+   "id": "wilg-basket",
+   "name": "Wilg Basket Co",
+   "category": "baskets",
+   "group": "wave-2"
+  },
+  {
+   "id": "pluim-bedding",
+   "name": "Pluim Bedding",
+   "category": "duvets",
+   "group": "wave-2"
+  },
+  {
+   "id": "sterre-beauty",
+   "name": "Sterre Beauty",
+   "category": "make-up",
+   "group": "wave-2"
+  },
+  {
+   "id": "fjordhuis-coffee",
+   "name": "Fjordhuis Coffee",
+   "category": "coffee",
+   "group": "wave-2"
+  },
+  {
+   "id": "kapok-yoga",
+   "name": "Kapok Yoga",
+   "category": "yoga mats",
+   "group": "wave-2"
+  }
+ ]
+}

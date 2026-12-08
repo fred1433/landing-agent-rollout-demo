@@ -1,0 +1,270 @@
+{
+  "checked_at": "2026-12-08T14:44:29.940230+00:00",
+  "deployments": {
+    "atelier-mosa": {
+      "archived_at": "2026-12-08T14:44:16.525714Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "maison-rivage": {
+      "archived_at": "2026-12-08T14:44:16.825926Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "kade-swim": {
+      "archived_at": "2026-12-08T14:44:17.111999Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "vlier-skin": {
+      "archived_at": "2026-12-08T14:44:17.401711Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "oostwind-outdoor": {
+      "archived_at": "2026-12-08T14:44:17.688514Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "brunel-leather": {
+      "archived_at": "2026-12-08T14:44:17.959221Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "pell-pine": {
+      "archived_at": "2026-12-08T14:44:18.269594Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "duinroos-botanics": {
+      "archived_at": "2026-12-08T14:44:18.553106Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "hallo-haver": {
+      "archived_at": "2026-12-08T14:44:18.853743Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "strand-studio": {
+      "archived_at": "2026-12-08T14:44:19.126262Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "zomerhuis-living": {
+      "archived_at": "2026-12-08T14:44:19.406164Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "linde-kids": {
+      "archived_at": "2026-12-08T14:44:19.683861Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "mareel-jewellery": {
+      "archived_at": "2026-12-08T14:44:19.979841Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "klaproos-tea": {
+      "archived_at": "2026-12-08T14:44:20.297321Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "polder-denim": {
+      "archived_at": "2026-12-08T14:44:20.581938Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "weverij-nine": {
+      "archived_at": "2026-12-08T14:44:20.896358Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "saline-bath": {
+      "archived_at": "2026-12-08T14:44:21.189946Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "copper-fern": {
+      "archived_at": "2026-12-08T14:44:21.465366Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "grijs-ceramics": {
+      "archived_at": "2026-12-08T14:44:21.767228Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "harbour-wool": {
+      "archived_at": "2026-12-08T14:44:22.105121Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "blauwe-uur": {
+      "archived_at": "2026-12-08T14:44:22.403573Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "oker-shoes": {
+      "archived_at": "2026-12-08T14:44:22.672473Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "vos-mira": {
+      "archived_at": "2026-12-08T14:44:22.964958Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "lindenhof-home": {
+      "archived_at": "2026-12-08T14:44:23.252832Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "ruis-audio": {
+      "archived_at": "2026-12-08T14:44:23.547814Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "zilt-body": {
+      "archived_at": "2026-12-08T14:44:23.838546Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "tarwe-bakehouse": {
+      "archived_at": "2026-12-08T14:44:24.149400Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "mosgroen-plants": {
+      "archived_at": "2026-12-08T14:44:24.449080Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "atelier-okra": {
+      "archived_at": "2026-12-08T14:44:24.717166Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "noorderlicht-optics": {
+      "archived_at": "2026-12-08T14:44:24.996139Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "kiezel-kids": {
+      "archived_at": "2026-12-08T14:44:25.271484Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "velours-studio": {
+      "archived_at": "2026-12-08T14:44:25.580136Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "bries-sport": {
+      "archived_at": "2026-12-08T14:44:25.869633Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "amber-rue": {
+      "archived_at": "2026-12-08T14:44:26.136080Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "hout-haard": {
+      "archived_at": "2026-12-08T14:44:26.424587Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "wilg-basket": {
+      "archived_at": "2026-12-08T14:44:26.705836Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "pluim-bedding": {
+      "archived_at": "2026-12-08T14:44:26.989538Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "sterre-beauty": {
+      "archived_at": "2026-12-08T14:44:27.258418Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "fjordhuis-coffee": {
+      "archived_at": "2026-12-08T14:44:27.516926Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    },
+    "kapok-yoga": {
+      "archived_at": "2026-12-08T14:44:27.783791Z",
+      "status": "active",
+      "last_run_at": null,
+      "upcoming_runs_at": []
+    }
+  },
+  "agent": "2026-12-08T14:44:28.703870Z",
+  "environment": "2026-12-08T14:44:29.215832Z",
+  "store_atelier-mosa": "2026-12-08T14:44:29.502020Z",
+  "store_maison-rivage": "2026-12-08T14:44:29.787985Z",
+  "session_atelier-mosa": {
+    "archived_at": "2026-12-08T14:44:28.107639Z",
+    "status": "terminated"
+  },
+  "session_maison-rivage": {
+    "archived_at": "2026-12-08T14:44:28.414198Z",
+    "status": "terminated"
+  },
+  "not_archived_deployments_listed": [],
+  "deployment_runs": {
+    "atelier-mosa": [
+      {
+        "type": "manual"
+      }
+    ],
+    "maison-rivage": [
+      {
+        "type": "manual"
+      }
+    ]
+  }
+}

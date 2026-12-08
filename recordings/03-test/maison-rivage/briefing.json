@@ -1,0 +1,24 @@
+{
+  "agent_version": 2,
+  "briefing": {
+    "flags": [
+      "stock_cover_candles",
+      "aov"
+    ],
+    "summary": "Shop revenue rose a little and paid social returns stayed above target, helped by the first gift guide lifting email revenue. Stock cover on the large candles grew further above target, and the average order value slipped slightly.",
+    "recommendation": {
+      "kind": "non_discount_test",
+      "text": "Launch a test without a discount to move the large candles: feature them as a gift bundle with a smaller item, or give them a top spot in the next gift guide email and on the shop home page.",
+      "why": "Large candle stock cover is well above eight weeks and still growing, which would normally call for a promotion. The brand's full-price rule does not allow promotions, so that rule decided this should be a test without a discount."
+    },
+    "rules_applied": [
+      "full-price",
+      "agency/stock-cover"
+    ]
+  },
+  "validation_errors": [],
+  "check": {
+    "passed": true,
+    "failures": []
+  }
+}

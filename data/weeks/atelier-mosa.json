@@ -1,0 +1,14 @@
+{
+  "brand": "atelier-mosa",
+  "period": "1 to 7 December 2026",
+  "context": [
+    "The merino cardigan line was reordered in October for a colder winter than came.",
+    "Meta prospecting spend was flat on the week."
+  ],
+  "metrics": [
+    {"id": "revenue", "label": "Shop revenue", "value": 18400, "previous": 19900, "unit": "eur"},
+    {"id": "roas", "label": "Meta ROAS", "value": 3.1, "previous": 3.4, "target": 3.0, "unit": "x"},
+    {"id": "stock_cover_merino", "label": "Stock cover, merino cardigans", "value": 11, "previous": 10, "target": 6, "unit": "weeks"},
+    {"id": "conversion", "label": "Conversion rate", "value": 1.9, "previous": 2.0, "unit": "pct"}
+  ]
+}

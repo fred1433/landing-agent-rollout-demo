@@ -1,0 +1,64 @@
+{
+  "id": "depl_01VufGvS4GADPsv3kqGHKoDs",
+  "agent": {
+    "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+    "type": "agent",
+    "version": 1
+  },
+  "archived_at": null,
+  "created_at": "2026-12-08T14:41:19.146987Z",
+  "description": null,
+  "environment_id": "env_016y7NoRmHEf8DhqRxxK2B1J",
+  "initial_events": [
+    {
+      "content": [
+        {
+          "text": "Brand id: atelier-mosa\nBrand: Atelier Mosa (knitwear)\nPeriod: 1 to 7 December 2026\n\nContext:\n- The merino cardigan line was reordered in October for a colder winter than came.\n- Meta prospecting spend was flat on the week.\n\nMetrics (id | label | this week | previous week | target):\n- revenue | Shop revenue | 18400 eur | 19900 eur | -\n- roas | Meta ROAS | 3.1 x | 3.4 x | 3.0 x\n- stock_cover_merino | Stock cover, merino cardigans | 11 weeks | 10 weeks | 6 weeks\n- conversion | Conversion rate | 1.9 pct | 2.0 pct | -\n\nRead the rules for brand id atelier-mosa as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+          "type": "text"
+        }
+      ],
+      "type": "user.message"
+    }
+  ],
+  "metadata": {
+    "brand": "atelier-mosa",
+    "demo": "landing-agent-rollout",
+    "group": "test"
+  },
+  "name": "Atelier Mosa morning briefing (demo)",
+  "paused_reason": {
+    "type": "manual"
+  },
+  "resources": [
+    {
+      "memory_store_id": "memstore_01E6uwSZM1q1wsLHvgSCnUyc",
+      "type": "memory_store",
+      "access": "read_only",
+      "instructions": "This brand's own rules. One file per rule under <brand id>/morning-briefing/. Read-only."
+    }
+  ],
+  "schedule": {
+    "expression": "30 7 * * 1-5",
+    "timezone": "Europe/Brussels",
+    "type": "cron",
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "status": "paused",
+  "type": "deployment",
+  "updated_at": "2026-12-08T14:41:19.486340Z",
+  "vault_ids": [],
+  "budget": {
+    "max_list_cost": {
+      "amount": "15",
+      "currency": "USD"
+    },
+    "type": "limit"
+  }
+}

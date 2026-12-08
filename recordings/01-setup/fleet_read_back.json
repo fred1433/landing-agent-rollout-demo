@@ -1,0 +1,802 @@
+{
+  "atelier-mosa": {
+    "id": "depl_01VufGvS4GADPsv3kqGHKoDs",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "maison-rivage": {
+    "id": "depl_011PDdVxSxCEXXZHXsbD8t2A",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "kade-swim": {
+    "id": "depl_018B8gtMbfcS8rgfccfkxfs8",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "vlier-skin": {
+    "id": "depl_01JYkNriBuizDUCpeCWTQPSp",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "oostwind-outdoor": {
+    "id": "depl_01BkqKUK3gpiTs8ndCKgz4EK",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "brunel-leather": {
+    "id": "depl_01Fi29qnE9DJpp2f9P3up5bD",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "pell-pine": {
+    "id": "depl_01KnNPURKUDaUr1T5AZBJdx5",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "duinroos-botanics": {
+    "id": "depl_01JJRaLNP7o8MgM66FErcKga",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "hallo-haver": {
+    "id": "depl_01Jfun7t7z27AtpUYoHi1CrK",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "strand-studio": {
+    "id": "depl_01PN524Nmi5LHhf79SeTCkHx",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "zomerhuis-living": {
+    "id": "depl_01MWe18p6hpxJSstoALJdEvb",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "linde-kids": {
+    "id": "depl_01GweATVNKfQUtk4ryDZBKug",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "mareel-jewellery": {
+    "id": "depl_012NWqbKnZMwQ3PqMgGQBuRs",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "klaproos-tea": {
+    "id": "depl_01WQJsy7kpAX8JcEKcavQXA6",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "polder-denim": {
+    "id": "depl_0183yHdBjYCRTRqVXVcEJLka",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "weverij-nine": {
+    "id": "depl_014M7Fn4PL3p6fYzd2CRnhN5",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "saline-bath": {
+    "id": "depl_019uQJYkRDNpFRFxr5c2AuVH",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "copper-fern": {
+    "id": "depl_01Q73RdQGo8afBvepbyZwPkz",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "grijs-ceramics": {
+    "id": "depl_01AXDJrbz6hYyW83GhVmjjF5",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "harbour-wool": {
+    "id": "depl_019f5W2QcA5FRQTEj5om3Hpu",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "blauwe-uur": {
+    "id": "depl_01EE5LhjLzGxwSzW3FddpVpT",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "oker-shoes": {
+    "id": "depl_01KuXnjbHmTaBtwmgeM8MPCT",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "vos-mira": {
+    "id": "depl_01KHinRjjcHwgZspHr9mJ3Vi",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "lindenhof-home": {
+    "id": "depl_012cqe7fet7q7k34XzvmPJvS",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "ruis-audio": {
+    "id": "depl_01XGSgoKBYUELL4sJBtsBjQf",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "zilt-body": {
+    "id": "depl_01HZTAmLyyRZLizZVbURybfi",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "tarwe-bakehouse": {
+    "id": "depl_01BszijV3f2GcB6j7L57oVhB",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "mosgroen-plants": {
+    "id": "depl_01QECptaDztcmCLaam41VRmV",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "atelier-okra": {
+    "id": "depl_01AGtWLGCi77uAfgcjq3mqcC",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "noorderlicht-optics": {
+    "id": "depl_01NsRR1hCpgxTEsQfEsxDU4s",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "kiezel-kids": {
+    "id": "depl_011ssEYeDFBDZL69nrNDBemN",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "velours-studio": {
+    "id": "depl_0118tpyckBQyPJ3JL9bW2BVx",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "bries-sport": {
+    "id": "depl_015htfewUzsanScx5Ve9ocZG",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "amber-rue": {
+    "id": "depl_01GpUmCKYY92JTK4f8GLtq7Z",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "hout-haard": {
+    "id": "depl_013UySws5bgP3nLxVW4fb1Kh",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "wilg-basket": {
+    "id": "depl_01MdoQPz7NCXXy3kScyMuJo1",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "pluim-bedding": {
+    "id": "depl_018RTVQhZJbofjAcAqLezA7G",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "sterre-beauty": {
+    "id": "depl_01MdoQPz7oVcVHyomzTD29Jn",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "fjordhuis-coffee": {
+    "id": "depl_01Hgca2WwqNavA9ubK3AgVCN",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  },
+  "kapok-yoga": {
+    "id": "depl_01J46mp2ghqyef9JUs456eCS",
+    "status": "paused",
+    "paused_reason": {
+      "type": "manual"
+    },
+    "agent": {
+      "id": "agent_01H4oZifEX3UhcAjP1jE28zF",
+      "type": "agent",
+      "version": 1
+    },
+    "last_run_at": null,
+    "upcoming_runs_at": [
+      "2026-12-09T06:30:00Z",
+      "2026-12-10T06:30:00Z",
+      "2026-12-11T06:30:00Z",
+      "2026-12-14T06:30:00Z",
+      "2026-12-15T06:30:00Z"
+    ]
+  }
+}

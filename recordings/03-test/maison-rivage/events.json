@@ -1,0 +1,178 @@
+[
+  {
+    "id": "sevt_01UBPfG3aex29iWRPTstwsxA",
+    "processed_at": "2026-12-08T14:42:21.600143Z",
+    "type": "session.status_running"
+  },
+  {
+    "id": "sevt_01CFPuMtraDxSAK1uKgGQmUC",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-08T14:42:21.878187Z",
+    "session_thread_id": "sthr_01WH9Uhx5aqcbDn8VJ3QSiYW",
+    "type": "session.thread_status_running"
+  },
+  {
+    "id": "sevt_01AQ3ubSHiv6jfXTVC4PDh8Q",
+    "content": [
+      {
+        "text": "Brand id: maison-rivage\nBrand: Maison Rivage (home fragrance)\nPeriod: 1 to 7 December 2026\n\nContext:\n- The large candles were produced ahead of the holidays and sell slower than planned.\n- Email revenue rose after the first gift guide went out.\n\nMetrics (id | label | this week | previous week | target):\n- revenue | Shop revenue | 26300 eur | 24800 eur | -\n- roas | Meta ROAS | 4.2 x | 4.0 x | 3.5 x\n- stock_cover_candles | Stock cover, large candles | 10 weeks | 9 weeks | 6 weeks\n- aov | Average order value | 58 eur | 61 eur | -\n\nRead the rules for brand id maison-rivage as your instructions say, then write today's briefing as the JSON object described in your instructions.",
+        "type": "text"
+      }
+    ],
+    "type": "user.message",
+    "processed_at": "2026-12-08T14:42:21.923370Z"
+  },
+  {
+    "id": "sevt_01Qwr78UUPy8bmnERdeF5JsP",
+    "processed_at": "2026-12-08T14:42:21.923371Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_01LNmYuoUxjAWroVNXkkZWXz",
+    "is_error": false,
+    "model_request_start_id": "sevt_01Qwr78UUPy8bmnERdeF5JsP",
+    "model_usage": {
+      "cache_creation_input_tokens": 3483,
+      "cache_read_input_tokens": 2904,
+      "input_tokens": 4,
+      "output_tokens": 170,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-08T14:42:23.540984Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01S4ZRMmrVw2gTqzVjDBxTFh",
+    "input": {
+      "pattern": "/mnt/memory/rules-maison-rivage/maison-rivage/morning-briefing/*"
+    },
+    "name": "glob",
+    "processed_at": "2026-12-08T14:42:23.631944Z",
+    "type": "agent.tool_use",
+    "evaluated_permission": "allow",
+    "evaluation": {
+      "type": "always_allow"
+    },
+    "session_thread_id": null
+  },
+  {
+    "id": "sevt_01Wk7GowHWSYPggerFmNRz5c",
+    "processed_at": "2026-12-08T14:42:23.996894Z",
+    "tool_use_id": "sevt_01S4ZRMmrVw2gTqzVjDBxTFh",
+    "type": "agent.tool_result",
+    "content": [
+      {
+        "text": "/mnt/memory/rules-maison-rivage/maison-rivage/morning-briefing/full-price.md",
+        "type": "text"
+      }
+    ],
+    "is_error": false
+  },
+  {
+    "id": "sevt_01NYSxFupBhcAUXPS9aXA63D",
+    "input": {
+      "file_path": "/mnt/memory/rules-maison-rivage/maison-rivage/morning-briefing/full-price.md"
+    },
+    "name": "read",
+    "processed_at": "2026-12-08T14:42:23.996896Z",
+    "type": "agent.tool_use",
+    "evaluated_permission": "allow",
+    "evaluation": {
+      "type": "always_allow"
+    },
+    "session_thread_id": null
+  },
+  {
+    "id": "sevt_01RhE375AEUYPiWQmpoAjNf1",
+    "processed_at": "2026-12-08T14:42:24.535485Z",
+    "tool_use_id": "sevt_01NYSxFupBhcAUXPS9aXA63D",
+    "type": "agent.tool_result",
+    "content": [
+      {
+        "text": "1\tRule full-price (Maison Rivage, morning briefing)\n2\tMaison Rivage sells at full price only: never recommend a promotion, a discount code or a sale on any line.\n3\tWhen stock needs to move, propose a test without a discount instead (a bundle, a gift with purchase, a new placement).\n",
+        "type": "text"
+      }
+    ],
+    "is_error": false
+  },
+  {
+    "id": "sevt_015vW9F4eTxC8FZEXzV2mnG6",
+    "processed_at": "2026-12-08T14:42:24.587027Z",
+    "type": "span.model_request_start"
+  },
+  {
+    "id": "sevt_019WY9Ep8uV3f78QjwZcLaxt",
+    "content": [
+      {
+        "text": "{\"flags\":[\"stock_cover_candles\",\"aov\"],\"summary\":\"Shop revenue rose a little and paid social returns stayed above target, helped by the first gift guide lifting email revenue. Stock cover on the large candles grew further above target, and the average order value slipped slightly.\",\"recommendation\":{\"kind\":\"non_discount_test\",\"text\":\"Launch a test without a discount to move the large candles: feature them as a gift bundle with a smaller item, or give them a top spot in the next gift guide email and on the shop home page.\",\"why\":\"Large candle stock cover is well above eight weeks and still growing, which would normally call for a promotion. The brand's full-price rule does not allow promotions, so that rule decided this should be a test without a discount.\"},\"rules_applied\":[\"full-price\",\"agency/stock-cover\"]}",
+        "type": "text"
+      }
+    ],
+    "processed_at": "2026-12-08T14:42:27.295505Z",
+    "type": "agent.message"
+  },
+  {
+    "id": "sevt_01KyQ6H1acZG8JUC92LEbuVn",
+    "is_error": false,
+    "model_request_start_id": "sevt_015vW9F4eTxC8FZEXzV2mnG6",
+    "model_usage": {
+      "cache_creation_input_tokens": 311,
+      "cache_read_input_tokens": 6387,
+      "input_tokens": 2,
+      "output_tokens": 264,
+      "speed": "standard"
+    },
+    "processed_at": "2026-12-08T14:42:27.295506Z",
+    "type": "span.model_request_end"
+  },
+  {
+    "id": "sevt_01WYBuKNq99EUhTSNBWvugUN",
+    "agent_name": "Morning briefing (demo)",
+    "processed_at": "2026-12-08T14:42:27.415058Z",
+    "session_thread_id": "sthr_01WH9Uhx5aqcbDn8VJ3QSiYW",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.thread_status_idle"
+  },
+  {
+    "id": "sevt_01G1LkQGQmCETH6v17UapN6Q",
+    "processed_at": "2026-12-08T14:42:27.415059Z",
+    "type": "session.usage",
+    "usage": {
+      "active_seconds": 5.637,
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 3794
+      },
+      "cache_read_input_tokens": 9291,
+      "input_tokens": 6,
+      "list_cost": {
+        "amount": "3",
+        "currency": "USD"
+      },
+      "output_tokens": 434,
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      }
+    },
+    "budget": {
+      "max_list_cost": {
+        "amount": "15",
+        "currency": "USD"
+      },
+      "type": "limit"
+    }
+  },
+  {
+    "id": "sevt_019YBPewQ6Vm14quaK7tB2kc",
+    "processed_at": "2026-12-08T14:42:27.415060Z",
+    "stop_details": null,
+    "stop_reason": {
+      "type": "end_turn"
+    },
+    "type": "session.status_idle"
+  }
+]

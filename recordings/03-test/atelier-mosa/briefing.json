@@ -1,0 +1,24 @@
+{
+  "agent_version": 2,
+  "briefing": {
+    "flags": [
+      "stock_cover_merino",
+      "revenue"
+    ],
+    "summary": "Shop revenue slipped a little on the week and conversion eased slightly, while Meta return held just above target. Merino cardigan stock cover rose further and is now well above target, after a winter that has been milder than planned.",
+    "recommendation": {
+      "kind": "promotion",
+      "text": "Launch a promotion on the merino cardigan line today, presenting it as a lasting winter piece worth investing in.",
+      "why": "Stock cover on the merino cardigans is well past eight weeks and still growing, so a promotion is needed to move the excess stock, and no brand rule rules out promotions."
+    },
+    "rules_applied": [
+      "agency/stock-cover",
+      "tone-of-voice"
+    ]
+  },
+  "validation_errors": [],
+  "check": {
+    "passed": true,
+    "failures": []
+  }
+}

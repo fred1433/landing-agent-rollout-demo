@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Forty client agents, one rule, your team decides</title>
+<meta name="description" content="One shared rule for a morning briefing agent on Claude Managed Agents: a new agent version, tested on two made-up brands, approved, rolled out to forty deployments in two waves, then the second wave rolled back. Every version read back from the API.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your team decides what changes">
+<meta property="og:description" content="One shared rule, forty client deployments on Claude Managed Agents: tested on two brands, approved, rolled out in waves, rolled back. Made-up brands, real API records.">
+<meta property="og:image" content="https://theaipipe.com/demos/landing-agent-rollout/og.png">
+<meta property="og:url" content="https://theaipipe.com/demos/landing-agent-rollout/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="film/film-grand.css">
+<style>
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/Caveat-normal.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/SchibstedGrotesk-italic.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/SchibstedGrotesk-normal.woff2) format('woff2')}
+:root{
+  --desk:#E3E7E9; --paper:#FFFFFF; --ink:#1F2328; --soft:#56616A; --line:#C9D0D4; --line-soft:#E6EAEC;
+  --pen:#2338A8; --hl:#EDF25A; --string:#98A3AA; --tag:#FFFFFF; --red:#B3261E;
+  --sheet-shadow:0 1px 0 #C3CACE, 0 22px 34px -26px rgba(31,35,40,.5);
+  --hand:"Caveat", cursive; --sans:"Schibsted Grotesk", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.55 var(--sans);font-feature-settings:"tnum" 0}
+a{color:var(--pen);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+
+/* top line */
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0 0;font-size:15px;color:var(--soft)}
+.top b{color:var(--ink);font-weight:700;letter-spacing:-.01em}
+
+/* opening */
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding:44px 0 56px}
+h1{font-size:clamp(42px,5.4vw,78px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 26px;max-width:11ch}
+.lede{font-size:19px;line-height:1.55;max-width:34em;margin:0 0 18px}
+.instrument{font-size:15px;color:var(--soft);margin:0;max-width:36em}
+.film-hero{--film-mat:#FFFFFF;--film-accent:var(--pen);--film-accent-ink:#fff;--film-veil:rgba(31,35,40,.22);--film-text-font:var(--sans);--film-pad:10px;--film-cue-bg:#1F2328;box-shadow:var(--sheet-shadow)}
+
+/* the rollout */
+.rollout{padding:8px 0 72px}
+.rollout h2,.handover h2{font-size:34px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0 0 8px}
+.rollout .sub{margin:0 0 26px;color:var(--soft);max-width:44em}
+.steps{display:flex;gap:0;margin:0 0 26px;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.steps li{flex:1 1 0;min-width:0}
+.steps button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 14px 12px 0;border-top:6px solid transparent;margin-top:-4px;font-size:15px;line-height:1.3;color:var(--soft)}
+.steps button .n{display:block;font-weight:800;font-size:22px;color:var(--ink);opacity:.35;margin-bottom:2px}
+.steps button:hover{color:var(--ink)}
+.steps button[aria-current="step"]{border-top-color:var(--pen);color:var(--ink);font-weight:600}
+.steps button[aria-current="step"] .n{color:var(--pen);opacity:1}
+.board{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:start}
+
+.sheet{background:var(--paper);box-shadow:var(--sheet-shadow);padding:28px 28px 26px;position:relative}
+.sheet h3{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px;font-weight:800}
+.sheet p{margin:0 0 14px;font-size:16px}
+.sheet .origin{display:block;font-size:13px;color:var(--soft);margin:-4px 0 12px}
+.origin::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;vertical-align:1px;border-radius:50%;background:var(--pen)}
+.origin.local::before{border-radius:0;background:var(--ink)}
+.origin.fiction::before{background:transparent;border:1.5px solid var(--soft)}
+.sheet .added{font-size:15px;line-height:1.5;margin:0 0 16px;padding:0}
+.added mark{background:linear-gradient(transparent 12%,var(--hl) 12%,var(--hl) 88%,transparent 88%);color:inherit;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pair{display:grid;gap:14px;margin:0 0 14px}
+.run{border-top:1px solid var(--line);padding-top:12px}
+.run h4{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.sheet .run .fact{font-size:14px;color:var(--soft);margin:0 0 8px}
+.sheet .run .rule{font-size:14px;margin:0 0 8px}
+.run .rule i{font-style:normal;font-weight:600}
+.run blockquote{margin:0 0 8px;padding:0 0 0 12px;border-left:3px solid var(--pen);font-size:15px}
+.run blockquote .kind{display:block;font-size:13px;color:var(--pen);font-weight:700;margin-bottom:2px}
+.sheet .run .ok{font-size:14px;margin:0}
+.run .ok b{color:var(--pen)}
+.sheet .note{font-family:var(--hand);font-size:29px;line-height:1.12;color:var(--pen);margin:6px 0 14px;transform:rotate(-1.2deg);transform-origin:left}
+.sheet .note small{display:block;font-size:23px;margin-top:4px}
+.sheet .status{font-weight:700;font-size:16px;margin:0 0 12px}
+.tries{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.tries button{font:600 14px/1 var(--sans);color:var(--pen);background:transparent;border:1.5px solid var(--pen);padding:9px 12px;cursor:pointer}
+.tries button[aria-pressed="true"]{background:var(--pen);color:#fff}
+.sheet .answer{font-size:14px;min-height:2.6em;margin:0 0 6px;padding:8px 10px;background:#F4F6F7;border-left:3px solid var(--ink)}
+.sheet .answer:empty{display:none}
+.next{font:700 16px/1 var(--sans);color:#fff;background:var(--ink);border:0;padding:13px 18px;cursor:pointer;margin-top:4px}
+.next:hover{background:var(--pen)}
+.small,.sheet .small{font-size:14px;color:var(--soft)}
+
+/* the wall of hang-tags */
+.wall{position:relative}
+.rail{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;padding-top:26px;margin-bottom:14px;position:relative}
+.rail::before{content:"";position:absolute;left:-6px;right:-6px;top:6px;height:3px;border-radius:2px;background:#AEB8BE;box-shadow:0 1px 0 rgba(255,255,255,.6)}
+.tag{position:relative;perspective:600px}
+.tag::before{content:"";position:absolute;left:50%;top:-20px;width:1.5px;height:30px;background:var(--string);transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:top}
+.card{position:relative;background:var(--tag);min-height:138px;padding:24px 8px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;
+  clip-path:polygon(22% 0,78% 0,100% 14%,100% 100%,0 100%,0 14%);filter:drop-shadow(0 1px 0 #BFC7CC) drop-shadow(0 10px 10px rgba(31,35,40,.14));
+  transform:rotate(var(--tilt,0deg));transform-origin:50% -10px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.card::before{content:"";position:absolute;left:50%;top:9px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--desk);box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.card .nm{display:block;font-weight:700;font-size:14px;line-height:1.15;letter-spacing:-.01em;min-height:2.3em}
+.card .ct{display:block;font-size:12px;color:var(--soft);line-height:1.2;margin:2px 0 8px;min-height:1.2em}
+.stamp{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;margin-top:auto;border-radius:50%;border:2px solid #8B959C;color:#6B757C;font-weight:800;font-size:15px;letter-spacing:-.02em;transform:rotate(-8deg)}
+.tag.v2 .stamp{border-color:var(--pen);color:var(--pen);background:rgba(35,56,168,.06)}
+.tag.test .nm{background:linear-gradient(transparent 55%,var(--hl) 55%,var(--hl) 92%,transparent 92%)}
+.tag.back .stamp::after{content:"v2";position:absolute;transform:translate(26px,-18px) rotate(10deg);font-family:var(--hand);font-size:25px;font-weight:600;color:var(--pen);text-decoration:line-through;text-decoration-thickness:2px}
+.tag.flip .card{animation:flip .55s ease both;animation-delay:var(--d,0ms)}
+@keyframes flip{0%{transform:rotate(var(--tilt,0deg)) rotateY(0)}45%{transform:rotate(var(--tilt,0deg)) rotateY(90deg)}100%{transform:rotate(var(--tilt,0deg)) rotateY(0)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;margin:16px 0 0;font-size:14px;color:var(--soft)}
+.legend .count{font-weight:800;color:var(--ink);font-size:20px;margin-right:4px}
+.legend .count.v2{color:var(--pen)}
+
+/* hand-over */
+.handover{background:var(--paper);box-shadow:var(--sheet-shadow);padding:48px 48px 40px;margin:0 0 64px}
+.handover .sub{color:var(--soft);margin:0 0 30px;max-width:46em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cols h3{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+.cols ul{margin:0;padding:0;list-style:none}
+.cols li{padding:11px 0;border-top:1px solid var(--line-soft);font-size:16px}
+.cols li a{font-size:14px;white-space:nowrap}
+details{border-top:1px solid var(--line);margin-top:0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"Open";font-weight:500;font-size:14px;color:var(--pen)}
+details[open] summary::after{content:"Close"}
+.folds{margin-top:36px}
+.fold-body{padding:0 0 20px;font-size:15px;max-width:60em}
+.fold-body p{margin:0 0 10px}
+.fold-body table{border-collapse:collapse;width:100%;font-size:14px;margin:0 0 12px}
+.fold-body th,.fold-body td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.fold-body th{font-weight:600;color:var(--soft)}
+.fold-body code,.cmd{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#F3F5F6;padding:1px 5px;overflow-wrap:anywhere}
+.cmd{display:block;padding:12px 14px;white-space:pre;overflow-x:auto;line-height:1.6;margin:0 0 12px}
+
+footer{padding:0 0 56px;font-size:16px}
+footer .who{margin:0 0 6px}
+footer .reach{font-size:20px;font-weight:700;margin:0 0 4px}
+footer .reach a{color:var(--ink)}
+footer .alt{margin:0;color:var(--soft)}
+
+@media (max-width:1100px){
+  .board{grid-template-columns:1fr}
+  .board .sheet{order:0}
+}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .open{grid-template-columns:1fr;gap:28px;padding:30px 0 40px}
+  h1{max-width:none}
+  .cols{grid-template-columns:1fr;gap:24px}
+  .handover{padding:30px 22px 26px}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .top{flex-direction:column;gap:2px;font-size:14px}
+  .lede{font-size:17px}
+  .steps{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .steps li{flex:0 0 42%;scroll-snap-align:start}
+  .sheet{padding:22px 18px 20px}
+  .rail{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-top:22px}
+  .card{min-height:86px;padding:19px 3px 7px}
+  .card .nm{font-size:10.5px;min-height:2.4em}
+  .card .ct{display:none}
+  .stamp{width:28px;height:28px;font-size:11px;margin-top:5px;border-width:1.5px}
+  .tag.back .stamp::after{font-size:17px;transform:translate(17px,-13px) rotate(10deg)}
+  .rollout h2,.handover h2{font-size:27px}
+  .sheet .note{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tag.flip .card{animation:none}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <b>The AI Pipe</b>
+    <span>Prepared for Anthony Bafort, Landing Partners</span>
+  </header>
+
+  <section class="open" aria-labelledby="t">
+    <div>
+      <h1 id="t">Your team decides what changes.</h1>
+      <p class="lede">A colleague proposes one rule for every brand's morning briefing. It becomes a new version of the agent, runs on two brands first, waits for a brand lead's approval, then moves through forty client deployments in two waves. The second wave was rolled back.</p>
+      <p class="instrument">Interactive demo with fictional brands; recorded Claude runs are identified separately. Every version on the wall below was read back from Claude Managed Agents on <span data-recorded></span>.</p>
+    </div>
+    <div class="film-hero">
+      <button type="button" class="film-poster" data-film-src="film/walkthrough.mp4" data-film-poster="film/poster.jpg" data-film-vtt="film/subtitles.en.vtt" data-film-ratio="16 / 10" data-film-ratio-n="1.6" data-film-label="Film: the rollout walked through, with voice" aria-label="Watch the film, about one minute, with voice">
+        <span class="film-shot"><img src="film/poster.jpg" alt="" width="1280" height="800" decoding="async"><span class="film-watch" aria-hidden="true"><span class="tri"></span>Watch<span class="sep">·</span><span class="len">1:00</span></span></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="rollout" id="rollout" aria-labelledby="r">
+    <h2 id="r">One rule, forty brands</h2>
+    <p class="sub">Each tag is one brand's deployment of the same morning briefing agent, with the agent version it runs. Step through what happened.</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="board">
+      <article class="sheet" id="panel" aria-live="polite"></article>
+      <div>
+        <div class="wall" id="wall" aria-label="Forty made-up brands and the agent version each deployment runs"></div>
+        <p class="legend" id="legend"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="handover" aria-labelledby="h">
+    <h2 id="h">What your team runs, and what Managed Agents already does</h2>
+    <p class="sub">The platform keeps versions, pins and budgets. The repository adds the few things a person decides: the test, the approval, the waves, the way back. Docs read on 8 December 2026.</p>
+    <div class="cols">
+      <div>
+        <h3>Managed Agents does it</h3>
+        <ul>
+          <li>Every change to an agent makes a new numbered version; an edit made from a stale copy is refused with a 409. <a href="https://platform.claude.com/docs/en/managed-agents/agent-setup">Agent setup</a></li>
+          <li>A deployment keeps its version when the agent changes, until someone updates it with an id and a version. <a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">Scheduled deployments</a></li>
+          <li>Pause, run by hand while paused, archive. <a href="https://platform.claude.com/docs/en/managed-agents/scheduled-deployments">Scheduled deployments</a></li>
+          <li>A spending cap copied onto every session a deployment starts. <a href="https://platform.claude.com/docs/en/managed-agents/budgets">Budgets</a></li>
+          <li>A tool set to always ask stops the session until a person answers: the natural gate for a client message or an ad account. Configured nowhere in this demo. <a href="https://platform.claude.com/docs/en/managed-agents/permission-policies">Permission policies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The repository adds it</h3>
+        <ul>
+          <li>A release: the agent version, any skills at a fixed version (never "latest") and each brand's rule files, under one fingerprint.</li>
+          <li>The gate: no wave before both test runs pass the brand checks, and only inside the list of brands the lead approved.</li>
+          <li>An approval bound to that fingerprint and that list; a new version or one more brand voids it.</li>
+          <li>Waves and rollback: one update per deployment, read back, progress written after each; run it again and nothing switches twice.</li>
+          <li>Cost per run from tokens and runtime, for runs that happened; brands that never ran read "not measured".</li>
+        </ul>
+      </div>
+    </div>
+    <div class="folds">
+      <details>
+        <summary>Where a rule lives</summary>
+        <div class="fold-body">
+          <p>A rule for every brand goes into the agent's instructions, so it gets a version number, a test and a way back. Writing it into a memory store that every deployment reads would reach all forty on their next run, with no version to pin and no way back other than writing the old text again.</p>
+          <p>A rule for one brand stays in that brand's own memory store, mounted read-only on that brand's deployment only. Maison Rivage's full-price rule is invisible to Atelier Mosa's agent.</p>
+        </div>
+      </details>
+      <details>
+        <summary>The recorded runs and their cost</summary>
+        <div class="fold-body" id="costs"></div>
+      </details>
+      <details>
+        <summary>What the gates answer</summary>
+        <div class="fold-body" id="gates"></div>
+      </details>
+      <details>
+        <summary>Run it yourself</summary>
+        <div class="fold-body">
+          <p>Code, tests and every API record: <a href="https://github.com/fred1433/landing-agent-rollout-demo">github.com/fred1433/landing-agent-rollout-demo</a>. The tests need no key and call nothing.</p>
+          <code class="cmd">python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python managed-agents/record.py   # lists the steps</code>
+          <p>Slack, the client emails and the ad accounts are not connected here.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p class="who">Built by Frederic de Lavenne de Choulot, The AI Pipe.</p>
+    <p class="reach"><a href="mailto:frederic@theaipipe.com">frederic@theaipipe.com</a></p>
+    <p class="alt">Rather talk? <a href="https://cal.theaipipe.com">cal.theaipipe.com</a></p>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.ROLLOUT;
+  const B = D.brands, byId = Object.fromEntries(B.map(b => [b.id, b]));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const words = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+  const say = n => n < words.length ? words[n] : String(n);
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const usd = x => '$' + x.toFixed(3);
+  document.querySelectorAll('[data-recorded]').forEach(e => e.textContent = D.recorded_on);
+  const testIds = B.filter(b => b.group === 'test').map(b => b.id);
+  const count = (k, v) => Object.values(D.versions[k]).filter(x => x === v).length;
+  const fmt = m => {
+    const u = {eur: v => '€' + v.toLocaleString('en-GB'), x: v => v + 'x', pct: v => v + '%', weeks: v => v + ' weeks'}[m.unit] || (v => v);
+    return u(m.value) + (m.target !== undefined ? ' (target ' + u(m.target) + ')' : '') + ', was ' + u(m.previous);
+  };
+  const kindName = {promotion: 'Promotion', non_discount_test: 'Test without a discount', creative_refresh: 'Creative refresh', budget_shift: 'Budget shift', hold: 'Hold'};
+
+  function testRun(id) {
+    const t = D.tests[id], b = byId[id], r = t.briefing.recommendation;
+    const stock = t.metrics.find(m => m.id.startsWith('stock_cover'));
+    const rules = t.rules.map(x => '<p class="rule"><i>' + esc(b.name) + "'s own rule:</i> " + esc(x.text.split('\n')[0]) + '</p>').join('');
+    const verdict = t.check.passed
+      ? (r.kind === 'promotion' ? 'Promotion allowed: no rule of this brand rules it out.' : 'No promotion: the brand rule decided, as version 2 asks.')
+      : 'Check failed: ' + t.check.failures.map(esc).join('; ');
+    return '<div class="run"><h4>' + esc(b.name) + '</h4>' +
+      '<p class="fact">' + esc(stock.label) + ': ' + esc(fmt(stock)) + '</p>' + rules +
+      '<blockquote><span class="kind">' + esc(kindName[r.kind] || r.kind) + '</span>' + esc(r.text) + '</blockquote>' +
+      '<p class="ok"><b>' + (t.check.passed ? 'Check passed.' : 'Check failed.') + '</b> ' + verdict + ' Run cost ' + usd(t.cost_usd) + '.</p></div>';
+  }
+
+  const S = [
+    {k: 'proposed', label: 'Rule proposed', title: "A colleague's rule becomes version 2",
+     body: () => '<span class="origin">Recorded from the API</span>' +
+       '<p>The rule goes into the agent\'s instructions. That makes a new, numbered version of the agent. The forty deployments stay on version 1: a deployment keeps its version when the agent changes.</p>' +
+       '<p class="added">Added in version 2: <mark>' + esc(D.rule_added[0]) + '</mark></p>' +
+       '<p class="small">A second edit made from a stale copy of version 1 was refused: ' + D.stale_update.status + ', “' + esc(D.stale_update.message) + '”</p>'},
+    {k: 'tested', label: 'Tested on two brands', title: 'Two brands run version 2 once',
+     body: () => '<span class="origin">Recorded runs, ' + esc(D.model) + ', words as written; made-up brands and numbers</span>' +
+       '<div class="pair">' + testIds.map(testRun).join('') + '</div>' +
+       '<p class="small">Checked on this machine against each brand\'s own rules. The other ' + say(40 - count('tested', 2)) + ' deployments were read back on version 1.</p>'},
+    {k: 'approved', label: 'Approved', title: 'A brand lead approves the rule, not the emails',
+     body: () => '<span class="origin fiction">Fictional brand lead; the approval logic runs on this machine</span>' +
+       '<p class="note">Fine for all forty. Wave one first, then the rest. Nothing goes to clients from this.<small>Lien, brand lead</small></p>' +
+       '<p class="status">Rule approved. Client message awaiting approval.</p>' +
+       '<p>The approval is bound to version ' + D.approval.agent_version + ' and to the list of ' + say(D.approval.brands) + ' brands. Try what would void it:</p>' +
+       '<div class="tries" role="group" aria-label="Try the gate">' +
+       '<button type="button" data-g="scope_widened" aria-pressed="false">Add a brand</button>' +
+       '<button type="button" data-g="version_changed" aria-pressed="false">Ship version 3</button>' +
+       '<button type="button" data-g="red_test" aria-pressed="false">Fail a test</button></div>' +
+       '<p class="answer" id="answer"></p>'},
+    {k: 'wave1', label: 'Wave 1', title: 'Wave 1: ten more brands',
+     body: () => '<span class="origin">Recorded from the API</span>' +
+       '<p>Ten deployments re-pinned to version 2, one update each, each read back before the next. ' + cap(say(count('wave1', 2))) + ' brands now run version 2, ' + count('wave1', 1) + ' still run version 1.</p>' +
+       '<p class="small">The fleet was listed again afterwards, across every page of results: ' + D.listed.wave1 + ' deployments.</p>'},
+    {k: 'wave2', label: 'Wave 2', title: 'Wave 2: the other twenty-eight',
+     body: () => '<span class="origin">Recorded from the API</span>' +
+       '<p>The remaining ' + count('wave1', 1) + ' deployments moved to version 2. All ' + count('wave2', 2) + ' read back on version 2.</p>' +
+       '<p class="small">No schedule fired: every deployment was paused the moment it was created, and only the two test runs were started, by hand.</p>'},
+    {k: 'rolledback', label: 'Wave 2 rolled back', title: 'Wave 2 goes back to version 1',
+     body: () => '<span class="origin">Recorded from the API; the note is fictional</span>' +
+       '<p class="note">Hold wave two. Their January sale dates are not in their folders yet.<small>Lien</small></p>' +
+       '<p>' + D.rollback_passes[0].updates_sent + ' updates back to version 1, each read back. The same command run a second time sent ' + say(D.rollback_passes[1].updates_sent) + ' updates: every deployment was already there.</p>' +
+       '<p><b>Restores the configuration for future runs.</b> It does not unsend a message or undo an ad change already made.</p>'}
+  ];
+
+  const steps = document.getElementById('steps'), panel = document.getElementById('panel');
+  const wall = document.getElementById('wall'), legend = document.getElementById('legend');
+  steps.innerHTML = S.map((s, i) => '<li><button type="button" data-i="' + i + '"><span class="n">' + (i + 1) + '</span>' + s.label + '</button></li>').join('');
+
+  const tilt = i => [-2.2, 1.4, -0.8, 2, -1.6, 0.9, -2.4, 1.7, 0.4, -1.1][i % 10] + 'deg';
+  const order = B.map(b => b.id);
+  let rows = '', perRow = matchMedia('(max-width:700px)').matches ? 5 : 8;
+  function buildWall() {
+    perRow = matchMedia('(max-width:700px)').matches ? 5 : 8;
+    rows = '';
+    for (let r = 0; r < order.length; r += perRow) {
+      rows += '<div class="rail">' + order.slice(r, r + perRow).map((id, j) => {
+        const b = byId[id];
+        return '<div class="tag" data-id="' + id + '" style="--tilt:' + tilt(r + j) + '"><div class="card"><span class="nm">' + esc(b.name) + '</span><span class="ct">' + esc(b.category) + '</span><span class="stamp" aria-hidden="true">v1</span></div></div>';
+      }).join('') + '</div>';
+    }
+    wall.innerHTML = rows;
+  }
+  buildWall();
+  let cur = -1;
+  function show(i, animate) {
+    const prev = cur >= 0 ? D.versions[S[cur].k] : null;
+    cur = i;
+    const s = S[i], v = D.versions[s.k];
+    steps.querySelectorAll('button').forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    panel.innerHTML = '<h3>' + esc(s.title) + '</h3>' + s.body() +
+      (i < S.length - 1 ? '<button type="button" class="next">Next: ' + S[i + 1].label + '</button>' : '<button type="button" class="next">Start again</button>');
+    let d = 0;
+    wall.querySelectorAll('.tag').forEach(t => {
+      const id = t.dataset.id, ver = v[id];
+      const changed = animate && prev && prev[id] !== ver;
+      t.classList.toggle('v2', ver === 2);
+      t.classList.toggle('test', testIds.includes(id) && i >= 1);
+      t.classList.toggle('back', s.k === 'rolledback' && D.versions.wave2[id] === 2 && ver === 1);
+      t.querySelector('.stamp').textContent = 'v' + ver;
+      t.setAttribute('aria-label', byId[id].name + ', version ' + ver);
+      t.classList.remove('flip');
+      if (changed) { t.style.setProperty('--d', (d++ * 28) + 'ms'); void t.offsetWidth; t.classList.add('flip'); }
+    });
+    const n2 = Object.values(v).filter(x => x === 2).length;
+    legend.innerHTML = '<span><span class="count v2">' + n2 + '</span>on version 2</span><span><span class="count">' + (40 - n2) + '</span>on version 1</span>' +
+      '<span>Highlighted: the two test brands. Run cost measured for those two only; the other ' + say(38) + ' never ran: not measured.</span>';
+    panel.querySelector('.next').addEventListener('click', () => show(i < S.length - 1 ? i + 1 : 0, true));
+    panel.querySelectorAll('.tries button').forEach(b => b.addEventListener('click', () => {
+      panel.querySelectorAll('.tries button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('answer').textContent = 'The gate answers: “' + D.gates[b.dataset.g] + '”';
+    }));
+  }
+  steps.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i, true); });
+  matchMedia('(max-width:700px)').addEventListener('change', () => { buildWall(); show(cur, false); });
+  show(S.length - 1, false);
+
+  // folds
+  const T = D.tests;
+  document.getElementById('costs').innerHTML =
+    '<p>Two sessions, both on ' + esc(D.model) + ' at low effort, each capped at ' + T[testIds[0]].budget_cents + ' US cents by its deployment\'s budget. Cost is computed from each session\'s own usage at list prices: $4 per million input tokens, $20 per million output tokens, $5 per million tokens written to the five-minute cache, $0.20 per million read from it, plus $0.08 per hour of active runtime.</p>' +
+    '<table><thead><tr><th>Brand</th><th>Tokens in, cached, out</th><th>Active</th><th>Computed</th><th>API, rounded</th></tr></thead><tbody>' +
+    testIds.map(id => { const t = T[id]; return '<tr><td>' + esc(byId[id].name) + '</td><td>' + t.tokens.input + ', ' + t.tokens.cache_write + ' written, ' + t.tokens.cache_read + ' read, ' + t.tokens.output + '</td><td>' + t.active_seconds.toFixed(1) + ' s</td><td>' + usd(t.cost_usd) + '</td><td>' + t.api_list_cost_cents + ' cents</td></tr>'; }).join('') +
+    '</tbody></table><p>Together ' + usd(D.total_cost_usd) + '. Nothing is multiplied out to the brands that did not run.</p>' +
+    '<p>Agent <code>' + esc(D.ids.agent) + '</code>, sessions ' + testIds.map(id => '<code>' + esc(D.ids.sessions[id]) + '</code>').join(' and ') + '. After the recording, all ' + D.teardown.deployments_archived + ' deployments, the agent, the environment, the two rule stores and both sessions were archived and read back; ' + say(D.teardown.still_listed) + ' deployments of this demo are still listed as live, and the schedule fired ' + say(D.teardown.schedule_fired) + ' times.</p>';
+  document.getElementById('gates').innerHTML =
+    '<p>Each answer below is what <code>rollout/core.py</code> returns, produced when this page was built.</p><table><tbody>' +
+    [['One more brand after approval', 'scope_widened'], ['A newer agent version after approval', 'version_changed'], ['The approval refused', 'refused'],
+     ['One test run red', 'red_test'], ['A rule approval used for a client message', 'external_from_rule']]
+      .map(([a, k]) => '<tr><th>' + a + '</th><td>' + esc(D.gates[k]) + '</td></tr>').join('') + '</tbody></table>';
+})();
+</script>
+<script src="film/film-grand.js"></script>
+</body>
+</html>

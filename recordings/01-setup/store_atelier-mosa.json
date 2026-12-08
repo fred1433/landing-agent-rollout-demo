@@ -1,0 +1,10 @@
+{
+  "id": "memstore_01E6uwSZM1q1wsLHvgSCnUyc",
+  "archived_at": null,
+  "created_at": "2026-12-08T14:41:17.380969Z",
+  "description": "Atelier Mosa's own rules for its agents. Mounted read-only on Atelier Mosa's deployment only.",
+  "metadata": {},
+  "name": "Rules: Atelier Mosa",
+  "type": "memory_store",
+  "updated_at": "2026-12-08T14:41:17.380969Z"
+}
