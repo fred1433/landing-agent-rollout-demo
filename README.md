@@ -109,5 +109,7 @@ out to the thirty-eight brands that never ran.
 | `recordings/` | Recorded API responses and fleet snapshots: the two sessions' events, the read-backs after each wave, the archive read-back. |
 | `site/` | The page. `data.js` is built by `scripts/export_page_data.py`. |
 
+One gap in the recordings: `recordings/04-approve/rule_approval.json` was regenerated at 14:51 UTC, after the run (same release and brand list). The approval file the wave gate read before wave 1 (14:43 UTC) was overwritten and is not kept; `record.py wave` refuses to start without one.
+
 Built by Frederic de Lavenne de Choulot, The AI Pipe. Write to frederic@theaipipe.com, or pick a
 time at https://cal.theaipipe.com.
