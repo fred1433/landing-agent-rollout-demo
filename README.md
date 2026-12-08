@@ -38,8 +38,8 @@ Page: https://theaipipe.com/demos/landing-agent-rollout/
 | Roll it out | `record.py wave 1`, then `wave 2` | Refused unless both test runs passed and the wave is inside the approved list. One update per deployment, read back, progress written after each. |
 | Go back | `record.py rollback 2` | Re-pins the wave to version 1 and reads it back. Run it again: it sends nothing. It restores the configuration for future runs; it does not unsend a message or undo an ad change. |
 
-Two approvals stay separate. The **rule** approval is ours (`rollout/core.py`). An action that reaches
-a client or an ad account belongs behind a tool whose permission policy is `always_ask`, native to
+Two approvals stay separate. The **rule** approval is ours (`rollout/core.py`). A message a client will read, or a
+change to an ad account, belongs behind a tool whose permission policy is `always_ask`, native to
 Managed Agents: the session stops until a person answers. No such tool is configured in this demo,
 and nothing here uses `auto`.
 
