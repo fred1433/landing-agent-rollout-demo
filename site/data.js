@@ -671,12 +671,29 @@ window.ROLLOUT = {
   "brands": 40,
   "agent_version": 2
  },
+ "wave1_read_at": "2026-12-08T14:43:02.452435+00:00",
  "gates": {
-  "scope_widened": "approval no longer matches: the release or the list of brands changed after it was given",
-  "version_changed": "approval no longer matches: the release or the list of brands changed after it was given",
-  "refused": "rule approval was refused by brand lead (fictional)",
-  "red_test": "test runs not green for maison-rivage: no wave starts",
-  "external_from_rule": "a rule approval cannot stand for an approval of kind external"
+  "recorded": {
+   "code": "accepted"
+  },
+  "scope_widened": {
+   "code": "scope_changed"
+  },
+  "version_changed": {
+   "code": "version_changed"
+  },
+  "refused": {
+   "code": "refused"
+  },
+  "red_test": {
+   "code": "test_red"
+  },
+  "tests_other_version": {
+   "code": "test_other_version"
+  },
+  "external_from_rule": {
+   "code": "wrong_kind"
+  }
  },
  "model": "Claude Opus 5.5",
  "teardown": {

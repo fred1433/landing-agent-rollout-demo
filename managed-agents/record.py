@@ -1,8 +1,12 @@
 """The real Managed Agents recording behind the page, one step at a time.
 
-Each step saves the API's own JSON under recordings/ (key, workspace and organisation fields
-removed). Creating agents, versions, memory stores and deployments calls no model and costs
-nothing; only the two test sessions in step `test` use tokens (Claude Opus 5.5, budget capped).
+Each step saves recorded API responses and fleet snapshots under recordings/ (key, workspace and
+organisation fields removed). Creating agents, versions, memory stores and deployments calls no
+model and costs nothing; only the two test sessions in step `test` use tokens (Claude Opus 5.5,
+each session with a configured 15-cent budget; an in-flight model request can finish above it).
+
+recordings/ holds the published run and stays the reference. For a run of your own, give an
+empty folder with --recordings-dir (before or after the step); every step reads and writes there.
 
     ant auth login   # or export ANTHROPIC_API_KEY; the key is never written anywhere by this script
     python managed-agents/record.py setup      # environment, 2 brand rule stores, agent v1, 40 deployments (each paused at once)
@@ -14,6 +18,8 @@ nothing; only the two test sessions in step `test` use tokens (Claude Opus 5.5, 
     python managed-agents/record.py rollback 2 # wave 2 back to v1, read back; run it twice, the second changes nothing
     python managed-agents/record.py teardown   # archive everything, read it back, list what is still active
     python managed-agents/record.py costs      # cost of the two sessions from their usage (method in the README)
+
+    python managed-agents/record.py --recordings-dir runs/mine setup   # a new run, in an empty folder
 """
 from __future__ import annotations
 
@@ -28,11 +34,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from rollout.core import (Approval, Release, TestResult, WaveState, brand_check, fleet_versions,  # noqa: E402
-                          gate_wave, repin, rules_sha, session_cost)
+                          gate_wave, repin, rules_sha, rules_sha_of, session_cost)
 from rollout.validator import extract_json, validate  # noqa: E402
 
 OUT = ROOT / "recordings"
 IDS = OUT / "ids.json"
+
+
+def use_recordings_dir(path) -> None:
+    """Every step reads and writes under `path` instead of the published recordings/."""
+    global OUT, IDS
+    OUT = Path(path).resolve()
+    IDS = OUT / "ids.json"
 MODEL = {"id": "claude-opus-5-5", "effort": "low"}
 BUDGET = {"type": "limit", "max_list_cost": {"amount": "15", "currency": "USD"}}   # 15 cents, per session
 SCHEDULE = {"type": "cron", "expression": "30 7 * * 1-5", "timezone": "Europe/Brussels"}
@@ -61,7 +74,7 @@ def save(rel: str, obj) -> None:
     p = OUT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(clean(obj), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("saved", p.relative_to(ROOT))
+    print("saved", p)
 
 
 def ids() -> dict:
@@ -126,7 +139,7 @@ def tools():
 def setup(c):
     d = ids()
     if d.get("deployments"):
-        raise SystemExit("setup already ran (recordings/ids.json)")
+        raise SystemExit(f"setup already ran ({IDS})")
     env = c.beta.environments.create(name="landing-rollout-demo", config={"type": "cloud", "networking": {"type": "limited"}})
     put_ids(environment=env.id)
     save("01-setup/environment.json", env)
@@ -239,15 +252,37 @@ def release(d) -> Release:
     return Release(d["agent"], d["agent_v2"], (), tuple((b, rules_sha(ROOT / "data" / "rules" / b)) for b in TEST))
 
 
-def tests_recorded(d) -> list[TestResult]:
+def rules_read(events: list) -> list[tuple[str, str]]:
+    """The rule files a session actually read, rebuilt from its own `read` tool results."""
+    calls = {e["id"]: e["input"]["file_path"] for e in events
+             if e.get("type") == "agent.tool_use" and e.get("name") == "read"}
+    out = []
+    for e in events:
+        path = calls.get(e.get("tool_use_id")) if e.get("type") == "agent.tool_result" else None
+        if path and not e.get("is_error"):
+            text = "".join(b.get("text", "") for b in e.get("content") or [] if b.get("type") == "text")
+            out.append((path.rsplit("/", 1)[-1], "".join(re.sub(r"^\d+\t", "", ln) for ln in text.splitlines(keepends=True))))
+    return out
+
+
+def tests_recorded(d, out_dir: Path | None = None) -> list[TestResult]:
+    """Test results as recorded, each bound to what its session ran: the agent version and skills
+    the API reports in session.json, and the brand rules the session read (events.json)."""
+    base = out_dir or OUT
     out = []
     for bid in TEST:
-        p = OUT / "03-test" / bid / "briefing.json"
+        p = base / "03-test" / bid / "briefing.json"
         if not p.is_file():
             out.append(TestResult(bid, bool(d.get("sessions", {}).get(bid)), False, False))
             continue
         b = json.loads(p.read_text())
-        out.append(TestResult(bid, True, b["briefing"] is not None, b["check"]["passed"]))
+        s = json.loads((base / "03-test" / bid / "session.json").read_text())
+        ev = json.loads((base / "03-test" / bid / "events.json").read_text())
+        ag = s["agent"]
+        version = b["agent_version"] if b["agent_version"] == ag["version"] else None   # both must agree
+        skills = tuple((k.get("skill_id", ""), str(k.get("version", ""))) for k in ag.get("skills") or [])
+        ran = Release(ag["id"], ag["version"], skills, ((bid, rules_sha_of(rules_read(ev))),))
+        out.append(TestResult(bid, True, b["briefing"] is not None, b["check"]["passed"], version, ran.fingerprint()))
     return out
 
 
@@ -260,7 +295,8 @@ def approve(c):
     if (OUT / "04-approve" / "rule_approval.json").is_file():
         raise SystemExit("approval already recorded; a new release or brand list needs a new approval file")
     rel = release(d)
-    a = Approval("rule", "brand lead (fictional)", "approved", Approval.scope_fingerprint(rel, approved_scope()))
+    a = Approval("rule", "brand lead (fictional)", "approved", Approval.scope_fingerprint(rel, approved_scope()),
+                 rel.agent_version, tuple(approved_scope()))
     save("04-approve/rule_approval.json", {"kind": a.kind, "by": a.by, "decision": a.decision, "fingerprint": a.fingerprint,
                                            "release": {"agent_version": rel.agent_version, "skills": list(rel.skills),
                                                        "brand_rules_sha": dict(rel.brand_rules_sha)},
@@ -272,12 +308,12 @@ def load_approval() -> Approval | None:
     if not p.is_file():
         return None
     j = json.loads(p.read_text())
-    return Approval(j["kind"], j["by"], j["decision"], j["fingerprint"])
+    return Approval(j["kind"], j["by"], j["decision"], j["fingerprint"], j["release"]["agent_version"], tuple(j["brands"]))
 
 
 def wave(c, n: str):
     d = ids()
-    gate_wave(tests_recorded(d), load_approval(), release(d), approved_scope(), WAVES[n])
+    gate_wave(tests_recorded(d), load_approval(), release(d), approved_scope(), WAVES[n], TEST)
     be = ManagedBackend(c, d["agent"])
     st = WaveState.load(OUT / "state" / f"wave-{n}.json")
     got = repin(be, [d["deployments"][b] for b in WAVES[n]], d["agent_v2"], st)
@@ -360,11 +396,20 @@ def costs(c):
 
 STEPS = {"setup": setup, "propose": propose, "test": test, "approve": approve, "teardown": teardown, "costs": costs}
 
+USAGE = ("usage: record.py [--recordings-dir DIR] setup | propose | test | approve | wave 1|2 | rollback 1|2 | teardown | costs\n"
+         "       DIR defaults to recordings/ (the published run); give an empty folder for a run of your own.")
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if "--recordings-dir" in a:
+        i = a.index("--recordings-dir")
+        if i + 1 >= len(a) or a[i + 1].startswith("-") or a[i + 1] in STEPS or a[i + 1] in ("wave", "rollback"):
+            sys.exit("--recordings-dir needs a folder\n" + USAGE)
+        use_recordings_dir(a[i + 1])
+        a = a[:i] + a[i + 2:]
     ok = (len(a) == 1 and a[0] in STEPS) or (len(a) == 2 and a[0] in ("wave", "rollback") and a[1] in WAVES)
     if not ok:
-        sys.exit("usage: record.py setup | propose | test | approve | wave 1|2 | rollback 1|2 | teardown | costs")
+        sys.exit(USAGE)
     cl = client()
     if a[0] == "wave":
         wave(cl, a[1])

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, time as dtime, timedelta, timezone
 from pathlib import Path
@@ -30,6 +31,14 @@ class Backend(Protocol):
 
 class StaleVersion(Exception):
     """The agent changed since it was read (the API answers 409 when `version` is out of date)."""
+
+
+class Refused(PermissionError):
+    """A gate said no. `code` names the case (one per case); the text is a plain sentence."""
+
+    def __init__(self, code: str, text: str):
+        super().__init__(text)
+        self.code = code
 
 
 # ---------------------------------------------------------------- release bundle
@@ -54,6 +63,11 @@ class Release:
         return sha({"agent": self.agent_id, "version": self.agent_version,
                     "skills": sorted(self.skills), "rules": sorted(self.brand_rules_sha)})
 
+    def for_brand(self, brand: str) -> "Release":
+        """The part of the release one brand's deployment runs: agent, skills and that brand's rules only."""
+        return Release(self.agent_id, self.agent_version, self.skills,
+                       tuple((b, h) for b, h in self.brand_rules_sha if b == brand))
+
 
 def sha(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
@@ -62,7 +76,12 @@ def sha(obj) -> str:
 def rules_sha(folder: Path) -> str:
     """Fingerprint of one brand's rule files (name and content)."""
     files = sorted(p for p in folder.glob("*.md")) if folder.is_dir() else []
-    return sha([[p.name, p.read_text(encoding="utf-8")] for p in files])
+    return rules_sha_of((p.name, p.read_text(encoding="utf-8")) for p in files)
+
+
+def rules_sha_of(files: Iterable[tuple[str, str]]) -> str:
+    """The same fingerprint from (file name, content) pairs, e.g. the files a session actually read."""
+    return sha([[n, t] for n, t in sorted(files)])
 
 
 # ---------------------------------------------------------------- approvals (ours)
@@ -71,14 +90,19 @@ class Approval:
     """A person's decision, bound to exactly what they saw.
 
     kind "rule": publishes a release to a list of brands.
-    kind "external": lets one action reach a client or an ad account. On Managed Agents the
-    native form of this is a tool with permission policy always_ask: the session stops in
-    requires_action until someone answers. It is never left to "auto".
+    kind "external": lets one message go to a client or one change go to ad spend. On Managed
+    Agents the native form of this is a tool with permission policy always_ask: the session stops
+    in requires_action until someone answers. It is never left to "auto".
+
+    `agent_version` and `brands` repeat what the fingerprint covers, so a refusal can say which
+    of the two changed.
     """
     kind: str
     by: str
     decision: str            # "approved" | "refused"
     fingerprint: str         # release fingerprint + scope
+    agent_version: int | None = None
+    brands: tuple[str, ...] = ()
 
     @staticmethod
     def scope_fingerprint(release: Release, brands: Iterable[str]) -> str:
@@ -86,19 +110,29 @@ class Approval:
 
 
 def check_approval(approval: Approval | None, kind: str, release: Release, brands: Iterable[str]) -> None:
+    brands = sorted(set(brands))
+    what = "rule" if kind == "rule" else "message to a client or change to ad spend"
     if approval is None:
-        raise PermissionError(f"no {kind} approval")
+        raise Refused("no_approval", f"Blocked: there is no approval for this {what}.")
     if approval.kind != kind:
-        raise PermissionError(f"a {approval.kind} approval cannot stand for an approval of kind {kind}")
+        raise Refused("wrong_kind", "Blocked: approving a rule never approves a message to a client or a change to ad spend.")
     if approval.decision != "approved":
-        raise PermissionError(f"{kind} approval was {approval.decision} by {approval.by}")
-    if approval.fingerprint != Approval.scope_fingerprint(release, brands):
-        raise PermissionError("approval no longer matches: the release or the list of brands changed after it was given")
+        raise Refused("refused", f"Blocked: the {what} was refused by {approval.by}.")
+    if approval.fingerprint == Approval.scope_fingerprint(release, brands):
+        return
+    if approval.agent_version is not None and approval.agent_version != release.agent_version:
+        raise Refused("version_changed", f"Blocked: the approval was for agent version {approval.agent_version}, "
+                                         f"not version {release.agent_version}. A new version needs its own approval.")
+    if approval.brands and sorted(set(approval.brands)) != brands:
+        raise Refused("scope_changed", f"Blocked: the approval covered {len(set(approval.brands))} brands, "
+                                       f"not these {len(brands)}. A different list needs its own approval.")
+    raise Refused("release_changed", "Blocked: the release changed after the approval (skills or brand rules).")
 
 
 def approval_status(rule: Approval | None, external: Approval | None) -> str:
     r = "Rule approved." if rule and rule.decision == "approved" else "Rule not approved."
-    e = "Client message approved." if external and external.decision == "approved" else "Client message awaiting approval."
+    e = ("A client-facing action was approved separately." if external and external.decision == "approved"
+         else "Client-facing actions would require a separate approval.")
     return f"{r} {e}"
 
 
@@ -117,7 +151,7 @@ def brand_check(briefing: dict | None, validation_errors: list[str], brand_rules
         if rec.get("kind") in r.get("forbid_kinds", []):
             failures.append(f"recommends a {rec.get('kind')}; brand rule {r['id']} forbids it")
         for w in r.get("forbid_words", []):
-            if w in text:
+            if re.search(r"\b" + re.escape(w.lower()) + r"\b", text):   # whole words: "sales", "wholesale" are not "sale"
                 failures.append(f"uses \"{w}\"; brand rule {r['id']} forbids it")
     for rid in briefing.get("rules_applied") or []:
         if rid not in known:
@@ -127,11 +161,15 @@ def brand_check(briefing: dict | None, validation_errors: list[str], brand_rules
 
 @dataclass
 class TestResult:
+    """One test run. `agent_version` and `fingerprint` say what it ran: the agent version and the
+    fingerprint of Release.for_brand(brand) as the session saw it (agent, skills, the rules it read)."""
     __test__ = False   # not a pytest class
     brand: str
     session_started: bool
     briefing_received: bool
     check_passed: bool
+    agent_version: int | None = None
+    fingerprint: str | None = None
 
 
 def tile_state(t: TestResult | None) -> str:
@@ -166,17 +204,26 @@ class WaveState:
 
 
 def gate_wave(tests: list[TestResult], rule_approval: Approval | None, release: Release,
-              approved_brands: Iterable[str], wave_brands: Iterable[str]) -> None:
-    """A wave starts only if every test run passed and the rule approval covers this wave."""
-    red = [t.brand for t in tests if not (t.session_started and t.briefing_received and t.check_passed)]
+              approved_brands: Iterable[str], wave_brands: Iterable[str], test_brands: Iterable[str]) -> None:
+    """A wave starts only if each expected test brand has exactly one green run of THIS release
+    (same agent version, same fingerprint) and the rule approval covers this wave."""
+    test_brands = sorted(set(test_brands))
     if not tests:
-        raise PermissionError("no test run: nothing is rolled out before a test")
-    if red:
-        raise PermissionError(f"test runs not green for {', '.join(red)}: no wave starts")
+        raise Refused("no_test", "Blocked: nothing is rolled out before a test run.")
+    seen = [t.brand for t in tests]
+    if set(seen) - set(test_brands):
+        raise Refused("test_foreign", "Blocked: a test result comes from a brand outside the test group.")
+    if sorted(seen) != test_brands:
+        raise Refused("test_missing", f"Blocked: each of the {len(test_brands)} test brands needs exactly one test run.")
+    if any(not (t.session_started and t.briefing_received and t.check_passed) for t in tests):
+        raise Refused("test_red", "Blocked: a test brand failed its check, so no wave starts.")
+    if any(t.agent_version != release.agent_version for t in tests):
+        raise Refused("test_other_version", f"Blocked: the tests did not run agent version {release.agent_version}.")
+    if any(t.fingerprint != release.for_brand(t.brand).fingerprint() for t in tests):
+        raise Refused("test_other_release", "Blocked: the tests ran a different release (skills or brand rules).")
     check_approval(rule_approval, "rule", release, approved_brands)
-    outside = set(wave_brands) - set(approved_brands)
-    if outside:
-        raise PermissionError(f"wave reaches brands outside the approved list: {', '.join(sorted(outside))}")
+    if set(wave_brands) - set(approved_brands):
+        raise Refused("wave_outside", "Blocked: this wave reaches brands outside the approved list.")
 
 
 def repin(backend: Backend, deployment_ids: list[str], version: int, state: WaveState) -> dict[str, int]:

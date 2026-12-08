@@ -2,14 +2,17 @@
 and the real API records under recordings/ are checked where they prove the same point."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
 
-from rollout.core import (Approval, Release, StaleVersion, TestResult, WaveState, approval_status, brand_check,
+from rollout.core import (Approval, Refused, Release, StaleVersion, TestResult, WaveState, approval_status, brand_check,
                           check_approval, fleet_versions, gate_wave, next_weekday_runs, repin, rules_sha,
                           session_cost, tile_state)
 
@@ -72,20 +75,83 @@ def release(v=2, brands=TEST):
 
 def approved(rel=None, brands=ALL, decision="approved", kind="rule"):
     rel = rel or release()
-    return Approval(kind, "brand lead", decision, Approval.scope_fingerprint(rel, brands))
+    return Approval(kind, "brand lead", decision, Approval.scope_fingerprint(rel, brands), rel.agent_version, tuple(brands))
 
 
-GREEN = [TestResult(b, True, True, True) for b in TEST]
+def ran(b, rel=None, passed=True):
+    """A test run of `rel` (default: release v2) on brand b, bound to what it ran."""
+    rel = rel or release()
+    return TestResult(b, True, True, passed, rel.agent_version, rel.for_brand(b).fingerprint())
+
+
+GREEN = [ran(b) for b in TEST]
+
+
+def load_record():
+    spec = importlib.util.spec_from_file_location("record_under_test", ROOT / "managed-agents" / "record.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 # ---------------------------------------------------------------- the reviewer's list
 def test_red_test_on_one_client_means_wave_two_never_starts(tmp_path):
     be = FakeBackend()
-    red = [TestResult(TEST[0], True, True, True), TestResult(TEST[1], True, True, False)]
-    with pytest.raises(PermissionError, match="not green"):
-        gate_wave(red, approved(), release(), ALL, W2)
+    red = [ran(TEST[0]), ran(TEST[1], passed=False)]
+    with pytest.raises(Refused, match="failed its check") as e:
+        gate_wave(red, approved(), release(), ALL, W2, TEST)
         repin(be, list(be.v)[:28], 2, WaveState(tmp_path / "w2.json"))
+    assert e.value.code == "test_red"
     assert be.calls == [] and set(be.v.values()) == {1}
+
+
+# ---------------------------------------------------------------- tests bound to the release they ran
+def test_green_tests_of_version_2_never_open_the_gate_for_version_3():
+    v3 = release(v=3)
+    with pytest.raises(Refused) as e:
+        gate_wave(GREEN, approved(rel=v3), v3, ALL, W2, TEST)
+    assert e.value.code == "test_other_version"
+    gate_wave([ran(b, v3) for b in TEST], approved(rel=v3), v3, ALL, W2, TEST)     # v3's own tests do
+
+
+def test_tests_of_another_fingerprint_are_refused(tmp_path):
+    for b in TEST:
+        (tmp_path / b).mkdir()
+        for f in (ROOT / "data" / "rules" / b).glob("*.md"):
+            (tmp_path / b / f.name).write_text(f.read_text())
+    (tmp_path / TEST[1] / "full-price.md").write_text("Rule full-price\nPromotions are fine now.\n")
+    edited = Release("agent_x", 2, (), tuple((b, rules_sha(tmp_path / b)) for b in TEST))
+    with pytest.raises(Refused) as e:
+        gate_wave(GREEN, approved(rel=edited), edited, ALL, W2, TEST)     # same version, other brand rules
+    assert e.value.code == "test_other_release"
+
+
+def test_one_green_test_alone_is_not_enough():
+    with pytest.raises(Refused) as e:
+        gate_wave(GREEN[:1], approved(), release(), ALL, W2, TEST)
+    assert e.value.code == "test_missing"
+    with pytest.raises(Refused) as e:
+        gate_wave(GREEN + GREEN[:1], approved(), release(), ALL, W2, TEST)    # the same brand twice
+    assert e.value.code == "test_missing"
+
+
+def test_a_green_test_from_a_brand_outside_the_test_group_is_refused():
+    with pytest.raises(Refused) as e:
+        gate_wave(GREEN + [ran(W2[0])], approved(), release(), ALL, W2, TEST)
+    assert e.value.code == "test_foreign"
+    with pytest.raises(Refused) as e:
+        gate_wave([GREEN[0], ran(W2[0])], approved(), release(), ALL, W2, TEST)
+    assert e.value.code == "test_foreign"
+
+
+def test_recorded_test_runs_are_bound_to_what_their_sessions_ran():
+    rec = load_record()
+    d = rec.ids()
+    got = rec.tests_recorded(d)
+    rel = rec.release(d)
+    assert [(t.brand, t.agent_version) for t in got] == [(b, 2) for b in TEST]
+    assert all(t.fingerprint == rel.for_brand(t.brand).fingerprint() for t in got)   # rules as the session read them
+    gate_wave(got, rec.load_approval(), rel, rec.approved_scope(), rec.WAVES["2"], TEST)
 
 
 def test_update_failing_at_the_23rd_deployment_leaves_a_state_and_resumes_without_double_switch(tmp_path):
@@ -130,6 +196,32 @@ def test_stale_version_on_agent_update_is_refused():
     assert rec["status_code"] == 409                    # the same refusal, from the real API
 
 
+def test_a_pin_read_back_on_the_wrong_version_stops_the_wave(tmp_path):
+    class Drifting(FakeBackend):
+        def pin(self, dep, version):
+            super().pin(dep, version)
+            return version - 1                       # the API reads back another version
+    be = Drifting()
+    deps = sorted(be.v)
+    st = WaveState(tmp_path / "w.json")
+    with pytest.raises(RuntimeError, match="read back version 1, wanted 2"):
+        repin(be, deps, 2, st)
+    assert len(be.calls) == 1 and deps[0] in st.errors and st.done == {}
+
+
+def test_recordings_dir_gives_a_new_run_its_own_empty_folder(tmp_path):
+    rec = load_record()
+    rec.use_recordings_dir(tmp_path / "mine")
+    assert rec.ids() == {} and rec.load_approval() is None
+    assert [t.session_started for t in rec.tests_recorded({})] == [False, False]
+    rec.save("x/probe.json", {"ok": True})
+    assert (tmp_path / "mine" / "x" / "probe.json").is_file() and not (REC / "x").exists()
+    cli = [sys.executable, str(ROOT / "managed-agents" / "record.py")]
+    for args in (["--recordings-dir"], ["--recordings-dir", "setup"], ["--recordings-dir", str(tmp_path), "wave"], []):
+        r = subprocess.run(cli + args, capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+        assert r.returncode != 0 and "usage" in r.stderr, (args, r.stderr)
+
+
 def test_listing_follows_every_page():
     be = FakeBackend(n=40, page_size=7)
     assert len(fleet_versions(be)) == 40
@@ -152,33 +244,39 @@ def test_0730_brussels_follows_daylight_saving():
 
 
 # ---------------------------------------------------------------- approvals
-def test_approval_rejects_a_wider_scope_a_new_version_and_a_refusal():
+def test_approval_rejects_a_wider_scope_a_new_version_and_a_refusal_each_with_its_own_answer():
     a = approved()
     check_approval(a, "rule", release(), ALL)
-    with pytest.raises(PermissionError, match="no longer matches"):
-        check_approval(a, "rule", release(), ALL + ["one-more-brand"])
-    with pytest.raises(PermissionError, match="no longer matches"):
-        check_approval(a, "rule", release(v=3), ALL)
-    with pytest.raises(PermissionError, match="refused"):
-        check_approval(approved(decision="refused"), "rule", release(), ALL)
-    with pytest.raises(PermissionError, match="no rule approval"):
-        check_approval(None, "rule", release(), ALL)
+    answers = {}
+    for case, call in {
+        "scope_changed": lambda: check_approval(a, "rule", release(), ALL + ["one-more-brand"]),
+        "version_changed": lambda: check_approval(a, "rule", release(v=3), ALL),
+        "refused": lambda: check_approval(approved(decision="refused"), "rule", release(), ALL),
+        "no_approval": lambda: check_approval(None, "rule", release(), ALL),
+    }.items():
+        with pytest.raises(Refused) as e:
+            call()
+        assert e.value.code == case
+        answers[case] = str(e.value)
+    assert len(set(answers.values())) == len(answers)                    # one sentence per case
+    assert all(t[0].isupper() and "-" not in t for t in answers.values())   # sentences, no slugs
 
 
 def test_rule_approval_never_stands_for_a_client_message():
-    with pytest.raises(PermissionError, match="cannot stand"):
+    with pytest.raises(Refused, match="never approves") as e:
         check_approval(approved(), "external", release(), ALL)
-    assert approval_status(approved(), None) == "Rule approved. Client message awaiting approval."
+    assert e.value.code == "wrong_kind"
+    assert approval_status(approved(), None) == "Rule approved. Client-facing actions would require a separate approval."
 
 
 def test_wave_outside_the_approved_list_is_refused():
-    with pytest.raises(PermissionError, match="outside the approved list"):
-        gate_wave(GREEN, approved(brands=TEST), release(), TEST, TEST + W2[:1])
+    with pytest.raises(Refused, match="outside the approved list"):
+        gate_wave(GREEN, approved(brands=TEST), release(), TEST, TEST + W2[:1], TEST)
 
 
 def test_no_wave_without_any_test_run():
-    with pytest.raises(PermissionError, match="no test run"):
-        gate_wave([], approved(), release(), ALL, W2)
+    with pytest.raises(Refused, match="before a test run"):
+        gate_wave([], approved(), release(), ALL, W2, TEST)
 
 
 def test_agents_never_approve_their_own_external_actions():
@@ -229,6 +327,23 @@ def test_brand_check_blocks_a_promotion_on_a_full_price_brand():
     assert not r["passed"] and any("full-price" in f for f in r["failures"])
     unknown = {"recommendation": {"kind": "hold", "text": "Wait.", "why": "Calm week."}, "rules_applied": ["invented-rule"]}
     assert not brand_check(unknown, [], rules, {"agency/stock-cover"})["passed"]
+
+
+def test_brand_check_reads_whole_words_only():
+    rules = json.loads((ROOT / "data" / "brand_rules.json").read_text())["maison-rivage"]
+    ok = {"recommendation": {"kind": "non_discount_test", "text": "Sales of the large candles slowed; bundle them for wholesale partners.",
+                             "why": "The full-price rule decided."}, "rules_applied": ["full-price"]}
+    assert brand_check(ok, [], rules, {"agency/stock-cover"}) == {"passed": True, "failures": []}
+    sale = json.loads(json.dumps(ok)); sale["recommendation"]["text"] = "Put the candles on sale."
+    assert not brand_check(sale, [], rules, {"agency/stock-cover"})["passed"]
+
+
+def test_brand_check_blocks_a_promotion_without_the_word_sale():
+    rules = json.loads((ROOT / "data" / "brand_rules.json").read_text())["maison-rivage"]
+    quiet = {"recommendation": {"kind": "promotion", "text": "Lower the price of the large candles this week.",
+                                "why": "Stock is high."}, "rules_applied": ["full-price"]}
+    r = brand_check(quiet, [], rules, {"agency/stock-cover"})
+    assert r == {"passed": False, "failures": ["recommends a promotion; brand rule full-price forbids it"]}
 
 
 def test_recorded_briefings_pass_their_checks():
